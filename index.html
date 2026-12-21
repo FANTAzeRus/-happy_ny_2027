@@ -1,0 +1,2036 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#050a14" />
+		<meta
+			name="description"
+			content="С Новым Годом КОНСИСТ! Интерактивная 3D-сцена: объёмная надпись-ёлочка «2027 / МЕДТЕХ / КОНСИСТ-ОС» на приподнятом диско-подиуме, 300 огней цветной гирлянды с логотипом MEDTECH_ROSATOM на верхушке, нарядные ёлочки с игрушками и гирляндами по краю пола, сценические прожекторы в промежутках между ними, летающие сани с Дедом Морозом, подарками и четвёркой анимированных пятнистых оленей, карусель с чередующимися видеокарточками и модулями, диско-танцпол со светящейся плиткой и снегопад. Сцена живёт в такт музыке."
+		/>
+		<title>С Новым Годом КОНСИСТ! — 3D-сцена</title>
+		<link
+			rel="icon"
+			type="image/png"
+			href="data:image/png;base64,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"
+		/>
+		<style>
+			:root {
+				--bg: #040911;
+				--ink: #eef5ff;
+				--muted: #93a7c2;
+				--line: rgba(176, 211, 255, 0.14);
+				--accent: #8fdcff;
+				--accent-deep: #6a93ff;
+				--font:
+					ui-sans-serif, system-ui, -apple-system, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+					'Noto Sans', sans-serif;
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			html {
+				background: var(--bg);
+				scroll-behavior: smooth;
+				height: 100%;
+				overflow: hidden;
+			}
+
+			body {
+				margin: 0;
+				min-width: 300px;
+				height: 100%;
+				overflow: hidden;
+				overscroll-behavior: none;
+				color: var(--ink);
+				font-family: var(--font);
+				-webkit-font-smoothing: antialiased;
+				text-rendering: optimizeLegibility;
+				background:
+					radial-gradient(1100px 560px at 82% -8%, rgba(76, 134, 255, 0.17), transparent 62%),
+					radial-gradient(900px 520px at 8% 108%, rgba(70, 168, 255, 0.11), transparent 60%), var(--bg);
+			}
+
+			.page {
+				display: flex;
+				flex-direction: column;
+				height: 100vh;
+				height: 100dvh;
+				min-height: 0;
+				overflow: hidden;
+			}
+
+			/* ------------------------------------------------------------------ */
+			/* 3D-сцена занимает 60% высоты экрана                                  */
+			/* ------------------------------------------------------------------ */
+			.stage {
+				position: relative;
+				width: 100%;
+				flex: 0 0 60%;
+				height: 60%;
+				min-height: 0;
+				overflow: hidden;
+				isolation: isolate;
+				background: #050b16;
+			}
+
+			.stage canvas {
+				display: block;
+				width: 100%;
+				height: 100%;
+				touch-action: none;
+				cursor: grab;
+				outline: none;
+				filter: contrast(1.06) saturate(1.06) brightness(0.98);
+				-webkit-filter: contrast(1.06) saturate(1.06) brightness(0.98);
+			}
+
+			.stage canvas.is-hot {
+				cursor: pointer;
+			}
+
+			.stage canvas.is-dragging {
+				cursor: grabbing;
+			}
+
+			.stage::before {
+				content: '';
+				position: absolute;
+				inset: 0;
+				z-index: 1;
+				pointer-events: none;
+				background:
+					linear-gradient(180deg, rgba(2, 6, 14, 0.42) 0%, rgba(2, 6, 14, 0) 22%),
+					linear-gradient(0deg, rgba(4, 9, 17, 0.78) 0%, rgba(4, 9, 17, 0) 26%);
+				box-shadow: inset 0 0 150px 30px rgba(2, 6, 14, 0.6);
+			}
+
+			/* Пасхалки: вспышка луны и снежок, попавший в экран. */
+			.moon-flash {
+				position: absolute;
+				left: 79%;
+				top: 17%;
+				z-index: 2;
+				width: 19%;
+				aspect-ratio: 1;
+				border-radius: 50%;
+				pointer-events: none;
+				opacity: 0;
+				transform: translate(-50%, -50%) scale(0.7);
+				background: radial-gradient(
+					circle,
+					rgba(255, 255, 255, 0.96) 0%,
+					rgba(202, 231, 255, 0.72) 18%,
+					rgba(126, 182, 255, 0.2) 48%,
+					rgba(92, 148, 255, 0) 72%
+				);
+				mix-blend-mode: screen;
+				will-change: opacity, transform;
+			}
+
+			.moon-flash.is-active {
+				animation: moonFlash 700ms ease-out both;
+			}
+
+			.snow-splat {
+				position: absolute;
+				inset: 0;
+				z-index: 2;
+				pointer-events: none;
+				opacity: 0;
+				transform: scale(0.2);
+				background:
+					radial-gradient(
+						ellipse 7.5% 5.5% at 50% 48%,
+						rgba(255, 255, 255, 0.97) 0%,
+						rgba(244, 251, 255, 0.88) 46%,
+						rgba(215, 240, 255, 0.2) 76%,
+						rgba(215, 240, 255, 0) 100%
+					),
+					radial-gradient(ellipse 4.5% 7% at 43.5% 42%, rgba(255, 255, 255, 0.9) 0%, rgba(230, 246, 255, 0.3) 60%, transparent 100%),
+					radial-gradient(ellipse 5% 4% at 58% 40%, rgba(255, 255, 255, 0.86) 0%, rgba(230, 246, 255, 0.25) 62%, transparent 100%),
+					radial-gradient(ellipse 4% 6% at 59% 57%, rgba(255, 255, 255, 0.8) 0%, rgba(230, 246, 255, 0.22) 62%, transparent 100%),
+					radial-gradient(ellipse 6% 4% at 40% 59%, rgba(255, 255, 255, 0.78) 0%, rgba(230, 246, 255, 0.2) 62%, transparent 100%),
+					radial-gradient(circle at 31% 45%, rgba(255, 255, 255, 0.92) 0 0.35%, transparent 0.9%),
+					radial-gradient(circle at 69% 49%, rgba(255, 255, 255, 0.88) 0 0.3%, transparent 0.85%),
+					radial-gradient(circle at 45% 30%, rgba(255, 255, 255, 0.84) 0 0.28%, transparent 0.8%),
+					radial-gradient(circle at 55% 68%, rgba(255, 255, 255, 0.82) 0 0.32%, transparent 0.9%),
+					radial-gradient(circle at 37% 66%, rgba(255, 255, 255, 0.7) 0 0.2%, transparent 0.7%),
+					radial-gradient(circle at 64% 31%, rgba(255, 255, 255, 0.7) 0 0.22%, transparent 0.75%),
+					radial-gradient(ellipse 30% 26% at 50% 49%, rgba(210, 238, 255, 0.14) 0%, rgba(200, 232, 255, 0.03) 55%, transparent 78%);
+				will-change: opacity, transform;
+			}
+
+			.snow-splat.is-active {
+				animation: snowSplat 980ms cubic-bezier(0.16, 0.68, 0.28, 1) both;
+			}
+
+			.stage__top,
+			.stage__bottom {
+				position: absolute;
+				z-index: 3;
+				pointer-events: none;
+			}
+
+			.stage__top {
+				top: clamp(14px, 2vw, 24px);
+				left: clamp(14px, 2.4vw, 32px);
+				right: clamp(14px, 2.4vw, 32px);
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 12px;
+			}
+
+			.stage__bottom {
+				left: 50%;
+				bottom: calc(clamp(14px, 2vw, 22px) + 42px);
+				transform: translateX(-50%);
+				width: max-content;
+				max-width: calc(100% - 32px);
+				text-align: center;
+			}
+
+			.tag {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				padding: 8px 12px;
+				border: 1px solid rgba(197, 224, 255, 0.13);
+				border-radius: 999px;
+				color: rgba(232, 243, 255, 0.74);
+				background: rgba(7, 15, 29, 0.42);
+				backdrop-filter: blur(10px);
+				-webkit-backdrop-filter: blur(10px);
+				font-size: 10px;
+				font-weight: 600;
+				letter-spacing: 0.16em;
+				line-height: 1;
+				text-transform: uppercase;
+			}
+
+			.tag--muted {
+				color: rgba(203, 223, 248, 0.52);
+			}
+
+			.stage__right {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+			}
+
+			.tag--fps {
+				font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+				letter-spacing: 0.08em;
+				font-variant-numeric: tabular-nums;
+				white-space: nowrap;
+			}
+
+			.tag--fps b {
+				margin-left: 1px;
+				color: #f2fbff;
+				font-weight: 650;
+			}
+
+			.tag--angle {
+				color: rgba(232, 243, 255, 0.6);
+			}
+
+			.tag--clip {
+				pointer-events: auto;
+				cursor: pointer;
+				font-family: inherit;
+				-webkit-tap-highlight-color: transparent;
+				transition:
+					color 220ms ease,
+					background-color 220ms ease,
+					border-color 220ms ease;
+			}
+
+			.tag--clip:hover {
+				color: #f3fbff;
+				border-color: rgba(143, 220, 255, 0.32);
+				background: rgba(255, 255, 255, 0.065);
+			}
+
+			.tag--clip:focus-visible {
+				outline: 2px solid var(--accent);
+				outline-offset: 3px;
+			}
+
+			.tag--clip.is-playing {
+				color: #f4fcff;
+				border-color: rgba(143, 220, 255, 0.36);
+				background: rgba(84, 158, 255, 0.16);
+				box-shadow: 0 0 18px rgba(103, 180, 255, 0.16);
+			}
+
+			.tag--clip.is-muted {
+				color: #ffe3b8;
+				border-color: rgba(255, 196, 122, 0.34);
+				background: rgba(255, 170, 70, 0.12);
+			}
+
+			.tag--clip:disabled {
+				opacity: 0.45;
+				cursor: default;
+			}
+
+			.tag__bars {
+				display: inline-flex;
+				align-items: flex-end;
+				gap: 2px;
+				width: 12px;
+				height: 12px;
+			}
+
+			.tag__bar {
+				display: block;
+				width: 2px;
+				height: 100%;
+				border-radius: 2px;
+				background: currentColor;
+				opacity: 0.55;
+				transform-origin: 50% 100%;
+			}
+
+			.tag__bar:nth-child(1) {
+				height: 55%;
+			}
+
+			.tag__bar:nth-child(2) {
+				height: 100%;
+			}
+
+			.tag__bar:nth-child(3) {
+				height: 75%;
+			}
+
+			.tag--clip.is-playing .tag__bar {
+				opacity: 1;
+				animation: clipBars 760ms ease-in-out infinite;
+			}
+
+			.tag--clip.is-playing .tag__bar:nth-child(1) {
+				animation-delay: -180ms;
+				animation-duration: 640ms;
+			}
+
+			.tag--clip.is-playing .tag__bar:nth-child(2) {
+				animation-delay: -360ms;
+				animation-duration: 780ms;
+			}
+
+			.tag--clip.is-playing .tag__bar:nth-child(3) {
+				animation-delay: -90ms;
+				animation-duration: 700ms;
+			}
+
+			.tag__dot {
+				width: 5px;
+				height: 5px;
+				border-radius: 50%;
+				background: var(--accent);
+				box-shadow:
+					0 0 0 4px rgba(143, 220, 255, 0.12),
+					0 0 14px 2px rgba(143, 220, 255, 0.65);
+				animation: pulse 2.8s ease-in-out infinite;
+			}
+
+			.stage__hint {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				padding: 7px 12px;
+				border: 1px solid rgba(190, 220, 255, 0.09);
+				border-radius: 999px;
+				color: rgba(224, 239, 255, 0.7);
+				background: rgba(5, 12, 24, 0.34);
+				backdrop-filter: blur(9px);
+				-webkit-backdrop-filter: blur(9px);
+				font-size: 11px;
+				letter-spacing: 0.04em;
+				line-height: 1.4;
+				text-shadow: 0 1px 14px rgba(2, 6, 14, 0.75);
+			}
+
+			.stage__hint svg {
+				width: 16px;
+				height: 16px;
+				flex: none;
+				opacity: 0.8;
+			}
+
+			.stage__hint.is-sound svg {
+				display: none;
+			}
+
+			.stage__hint.is-sound {
+				color: rgba(255, 208, 198, 0.94);
+				border-color: rgba(255, 96, 82, 0.72);
+				background: rgba(79, 15, 20, 0.54);
+				text-shadow: 0 1px 14px rgba(2, 6, 14, 0.75);
+				animation: soundHintPulse 1.8s ease-in-out infinite;
+			}
+
+			.stage__player {
+				position: absolute;
+				z-index: 3;
+				left: 50%;
+				bottom: clamp(14px, 2vw, 22px);
+				transform: translateX(-50%);
+				width: min(520px, calc(100% - 32px));
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				padding: 7px 14px;
+				border: 1px solid rgba(190, 220, 255, 0.12);
+				border-radius: 999px;
+				background: rgba(5, 12, 24, 0.5);
+				box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+				backdrop-filter: blur(10px);
+				-webkit-backdrop-filter: blur(10px);
+				pointer-events: auto;
+				opacity: 0.12;
+				transition: opacity 180ms ease;
+			}
+
+			.stage__player:hover,
+			.stage__player:has(.player__seek:focus-visible) {
+				opacity: 1;
+			}
+
+			.player__time {
+				flex: none;
+				min-width: 34px;
+				color: rgba(224, 239, 255, 0.78);
+				font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+				font-size: 11px;
+				line-height: 1;
+				letter-spacing: 0.03em;
+				font-variant-numeric: tabular-nums;
+			}
+
+			.player__time:last-child {
+				text-align: right;
+			}
+
+			.stage__player .player__seek {
+				--fill: 7.5%;
+				flex: 1 1 auto;
+				width: auto;
+				min-width: 0;
+				height: 20px;
+				margin: 0;
+				cursor: pointer;
+			}
+
+			.stage__player .player__seek::-webkit-slider-runnable-track {
+				height: 3px;
+			}
+
+			.stage__player .player__seek::-webkit-slider-thumb {
+				width: 14px;
+				height: 14px;
+				margin-top: -5.5px;
+				border-width: 2px;
+				box-shadow:
+					0 0 0 4px rgba(143, 220, 255, 0.1),
+					0 3px 10px rgba(0, 0, 0, 0.45);
+			}
+
+			.stage__player .player__seek::-moz-range-track {
+				height: 3px;
+			}
+
+			.stage__player .player__seek::-moz-range-progress {
+				height: 3px;
+			}
+
+			.stage__player .player__seek::-moz-range-thumb {
+				width: 12px;
+				height: 12px;
+				border-width: 2px;
+				box-shadow:
+					0 0 0 4px rgba(143, 220, 255, 0.1),
+					0 3px 10px rgba(0, 0, 0, 0.45);
+			}
+
+			.stage__player .player__seek:focus-visible::-webkit-slider-thumb {
+				box-shadow:
+					0 0 0 3px #071120,
+					0 0 0 5px var(--accent),
+					0 3px 10px rgba(0, 0, 0, 0.45);
+			}
+
+			.stage__player .player__seek:disabled {
+				opacity: 0.4;
+				cursor: default;
+			}
+
+			/* Стартовая кнопка поверх ёлки: сцена и клип ждут клика. */
+			.start-screen {
+				position: absolute;
+				inset: 0;
+				z-index: 4;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				padding: 24px;
+				background: radial-gradient(
+					circle at 50% 50%,
+					rgba(4, 10, 24, 0.12) 0%,
+					rgba(4, 10, 24, 0.36) 52%,
+					rgba(3, 8, 18, 0.72) 100%
+				);
+				opacity: 0;
+				visibility: hidden;
+				pointer-events: none;
+				transition:
+					opacity 420ms ease,
+					visibility 420ms ease;
+			}
+
+			.stage.is-start-ready:not(.is-started) .start-screen {
+				opacity: 1;
+				visibility: visible;
+				pointer-events: auto;
+			}
+
+			.start-button {
+				position: relative;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: clamp(8px, 2vw, 28px);
+				min-width: min(560px, 84vw);
+				min-height: clamp(74px, 14vh, 112px);
+				padding: 18px clamp(24px, 6vw, 76px);
+				border: 2px solid transparent;
+				border-radius: 999px;
+				color: #04101f;
+				background:
+					radial-gradient(circle at 20% 28%, rgba(255, 255, 255, 0.95) 0 1.2px, transparent 2.2px) padding-box,
+					radial-gradient(circle at 76% 68%, rgba(255, 255, 255, 0.85) 0 1px, transparent 2px) padding-box,
+					linear-gradient(135deg, #ffffff 0%, #d6f4ff 42%, #8fdcff 100%) padding-box,
+					conic-gradient(from 140deg, #ffd76a, #ff8fb1, #8fdcff, #b9ffd9, #ffd76a) border-box;
+				font: inherit;
+				font-size: clamp(22px, 3.2vw, 42px);
+				font-weight: 800;
+				line-height: 1;
+				cursor: pointer;
+				overflow: hidden;
+				box-shadow:
+					0 22px 64px rgba(0, 0, 0, 0.5),
+					0 0 0 1px rgba(255, 255, 255, 0.2),
+					0 0 36px rgba(255, 214, 102, 0.25),
+					0 0 72px rgba(143, 220, 255, 0.44);
+				transition:
+					transform 220ms ease,
+					box-shadow 220ms ease,
+					filter 220ms ease;
+				-webkit-tap-highlight-color: transparent;
+			}
+
+			.start-button:hover {
+				transform: translateY(-2px) scale(1.02);
+				filter: brightness(1.04);
+				box-shadow:
+					0 26px 74px rgba(0, 0, 0, 0.55),
+					0 0 0 1px rgba(255, 255, 255, 0.3),
+					0 0 46px rgba(255, 214, 102, 0.36),
+					0 0 92px rgba(143, 220, 255, 0.62);
+			}
+
+			.start-button:active {
+				transform: translateY(0) scale(0.98);
+			}
+
+			.start-button:focus-visible {
+				outline: 3px solid #ffffff;
+				outline-offset: 5px;
+			}
+
+			.start-button__label {
+				position: relative;
+				z-index: 1;
+				letter-spacing: 0.2em;
+				white-space: nowrap;
+			}
+
+			.start-button__flake {
+				position: relative;
+				z-index: 1;
+				flex: none;
+				width: clamp(18px, 2.2vw, 32px);
+				height: clamp(18px, 2.2vw, 32px);
+				color: #082f54;
+				filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.75));
+				animation: startButtonFlake 18s linear infinite;
+			}
+
+			.start-button__flake--reverse {
+				animation-duration: 22s;
+				animation-direction: reverse;
+			}
+
+			/* Гирлянда из разноцветных огоньков внутри кнопки. */
+			.start-button__lights {
+				position: absolute;
+				left: 11%;
+				right: 11%;
+				height: 6px;
+				z-index: 1;
+				background-image:
+					radial-gradient(circle, #fff3b0 0 1.3px, rgba(255, 214, 100, 0.9) 1.4px 2.2px, transparent 2.8px),
+					radial-gradient(circle, #ffc7d6 0 1.3px, rgba(255, 112, 148, 0.85) 1.4px 2.2px, transparent 2.8px),
+					radial-gradient(circle, #c8f5ff 0 1.3px, rgba(112, 214, 255, 0.85) 1.4px 2.2px, transparent 2.8px);
+				background-repeat: repeat-x;
+				background-size: 54px 6px;
+				background-position:
+					0 50%,
+					18px 50%,
+					36px 50%;
+				opacity: 0.82;
+				filter: drop-shadow(0 0 4px rgba(255, 226, 140, 0.75));
+				animation: startButtonLights 2.8s ease-in-out infinite;
+				pointer-events: none;
+			}
+
+			.start-button__lights--top {
+				top: 8px;
+			}
+
+			.start-button__lights--bottom {
+				bottom: 8px;
+				animation-delay: -1.4s;
+			}
+
+			.start-screen__defs {
+				position: absolute;
+				width: 0;
+				height: 0;
+				overflow: hidden;
+				pointer-events: none;
+			}
+
+			@keyframes startButtonLights {
+				0%,
+				100% {
+					opacity: 0.52;
+				}
+				50% {
+					opacity: 0.98;
+				}
+			}
+
+			@keyframes startButtonFlake {
+				to {
+					transform: rotate(360deg);
+				}
+			}
+
+			.loader,
+			.fallback {
+				position: absolute;
+				inset: 0;
+				z-index: 5;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: 12px;
+				background: radial-gradient(800px 420px at 50% 48%, rgba(24, 56, 102, 0.52), transparent 70%), #050b16;
+				transition:
+					opacity 700ms ease,
+					visibility 700ms ease;
+			}
+
+			.stage.is-ready .loader {
+				opacity: 0;
+				visibility: hidden;
+				pointer-events: none;
+			}
+
+			.loader {
+				color: rgba(210, 231, 255, 0.76);
+				font-size: 10px;
+				font-weight: 600;
+				letter-spacing: 0.22em;
+				text-transform: uppercase;
+			}
+
+			.loader__flake {
+				display: inline-block;
+				color: var(--accent);
+				font-size: 22px;
+				line-height: 1;
+				animation: spin 2.6s linear infinite;
+			}
+
+			.fallback {
+				flex-direction: column;
+				gap: 10px;
+				padding: 24px;
+				text-align: center;
+				opacity: 0;
+				visibility: hidden;
+			}
+
+			.fallback.is-visible {
+				opacity: 1;
+				visibility: visible;
+			}
+
+			.fallback strong {
+				font-size: 16px;
+				font-weight: 650;
+			}
+
+			.fallback span {
+				max-width: 48ch;
+				color: var(--muted);
+				font-size: 13px;
+				line-height: 1.55;
+			}
+
+			/* ------------------------------------------------------------------ */
+			/* Бегущая строка                                                      */
+			/* ------------------------------------------------------------------ */
+			.ticker {
+				position: relative;
+				flex: none;
+				width: 100%;
+				max-width: 1240px;
+				margin: clamp(8px, 1.1vh, 14px) auto 0;
+				padding: 0 clamp(20px, 4vw, 48px);
+			}
+
+			/* Стрелки-подсказки вокруг бегущей строки */
+			.ticker__attention {
+				position: absolute;
+				inset: 0;
+				z-index: 4;
+				pointer-events: none;
+				opacity: 0;
+				transition: opacity 350ms ease;
+			}
+
+			.ticker__attention.is-active {
+				opacity: 1;
+			}
+
+			.ticker__attention.is-leaving {
+				opacity: 0;
+				transition: opacity 1600ms ease;
+			}
+
+			.ticker-arrow {
+				position: absolute;
+				display: block;
+				width: 24px;
+				height: 24px;
+				margin-left: -12px;
+				color: #ffe2a2;
+				filter: drop-shadow(0 0 5px rgba(255, 196, 94, 0.9)) drop-shadow(0 0 14px rgba(255, 150, 48, 0.42));
+			}
+
+			.ticker-arrow--top {
+				top: -24px;
+			}
+
+			.ticker-arrow--bottom {
+				bottom: -24px;
+				color: #9feaff;
+				filter: drop-shadow(0 0 5px rgba(124, 226, 255, 0.9)) drop-shadow(0 0 14px rgba(74, 160, 255, 0.42));
+			}
+
+			.ticker-arrow__motion {
+				display: block;
+				width: 100%;
+				height: 100%;
+				transform-origin: 50% 50%;
+				will-change: transform;
+			}
+
+			.ticker-arrow svg {
+				display: block;
+				width: 24px;
+				height: 24px;
+				overflow: visible;
+			}
+
+			.ticker-arrow--bottom svg {
+				transform: rotate(180deg);
+			}
+
+			.ticker__viewport {
+				position: relative;
+				overflow: hidden;
+				border: 1px solid rgba(143, 220, 255, 0.16);
+				border-radius: 16px;
+				background: linear-gradient(90deg, rgba(7, 18, 35, 0.7), rgba(19, 49, 86, 0.46) 48%, rgba(7, 18, 35, 0.7));
+				box-shadow:
+					inset 0 1px 0 rgba(255, 255, 255, 0.06),
+					0 14px 44px rgba(0, 0, 0, 0.2);
+			}
+
+			.ticker__clip {
+				overflow: hidden;
+				padding: 9px 0;
+				-webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+				mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+			}
+
+			.ticker__track {
+				display: flex;
+				width: max-content;
+				animation: tickerScroll 160s linear infinite;
+				will-change: transform;
+			}
+
+			.ticker__group {
+				display: inline-flex;
+				flex: none;
+				align-items: center;
+				gap: clamp(18px, 2vw, 28px);
+				padding-right: clamp(18px, 2vw, 28px);
+				white-space: nowrap;
+			}
+
+			.ticker__item {
+				color: rgba(232, 243, 255, 0.84);
+				font-size: clamp(12px, 0.95vw, 14px);
+				font-weight: 500;
+				letter-spacing: 0.012em;
+				line-height: 1.35;
+			}
+
+			.ticker__item strong {
+				color: #ffffff;
+				font-weight: 700;
+			}
+
+			.ticker__item--dev {
+				color: rgba(174, 218, 255, 0.88);
+			}
+
+			.ticker__star {
+				flex: none;
+				color: var(--accent);
+				font-size: 16px;
+				line-height: 1;
+				opacity: 0.75;
+				text-shadow: 0 0 14px rgba(143, 220, 255, 0.45);
+			}
+
+			.ticker__viewport:hover .ticker__track {
+				animation-play-state: paused;
+			}
+
+			/* ------------------------------------------------------------------ */
+			/* Панель под сценой                                                    */
+			/* ------------------------------------------------------------------ */
+			.panel {
+				display: grid;
+				flex: 1 1 0;
+				min-height: 0;
+				overflow: hidden;
+				grid-template-columns: minmax(0, 1.15fr) minmax(310px, 0.85fr);
+				gap: clamp(18px, 3vw, 48px);
+				align-items: center;
+				width: 100%;
+				max-width: 1240px;
+				margin: 0 auto;
+				padding: clamp(8px, 1.4vh, 14px) clamp(20px, 4vw, 48px);
+			}
+
+			.eyebrow {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				margin: 0 0 10px;
+				color: var(--accent);
+				font-size: 10px;
+				font-weight: 650;
+				letter-spacing: 0.22em;
+				line-height: 1.4;
+				text-transform: uppercase;
+			}
+
+			.eyebrow::before {
+				content: '';
+				width: 26px;
+				height: 1px;
+				background: linear-gradient(90deg, var(--accent), transparent);
+			}
+
+			h1 {
+				margin: 0 0 10px;
+				font-size: clamp(34px, 4.3vw, 58px);
+				font-weight: 660;
+				letter-spacing: -0.045em;
+				line-height: 0.95;
+			}
+
+			h1 em {
+				font-style: normal;
+				background: linear-gradient(125deg, #ffffff 8%, #a9e1ff 48%, #6f95ff 96%);
+				-webkit-background-clip: text;
+				background-clip: text;
+				color: transparent;
+			}
+
+			.lead {
+				max-width: 56ch;
+				margin: 0;
+				color: var(--muted);
+				font-size: clamp(13px, 1vw, 15px);
+				line-height: 1.5;
+			}
+
+			.lead strong {
+				color: rgba(230, 243, 255, 0.9);
+				font-weight: 550;
+			}
+
+			.easter-info {
+				display: flex;
+				align-items: flex-start;
+				gap: 8px;
+				max-width: 56ch;
+				margin: 12px 0 0;
+				color: rgba(255, 238, 196, 0.84);
+				font-size: clamp(11px, 0.85vw, 13px);
+				line-height: 1.45;
+				letter-spacing: 0.01em;
+				transition:
+					color 280ms ease,
+					text-shadow 280ms ease;
+			}
+
+			.easter-info__icon {
+				flex: none;
+				color: #ffd76a;
+				line-height: 1.45;
+				text-shadow: 0 0 12px rgba(255, 214, 106, 0.5);
+			}
+
+			.easter-info.is-complete {
+				color: #fff7e3;
+				font-weight: 600;
+				text-shadow: 0 0 22px rgba(255, 214, 106, 0.28);
+			}
+
+			.easter-info.is-complete .easter-info__icon {
+				color: #fff3c8;
+			}
+
+			.controls {
+				position: relative;
+				padding: clamp(12px, 1.2vw, 16px);
+				border: 1px solid var(--line);
+				border-radius: 20px;
+				background: linear-gradient(155deg, rgba(20, 37, 63, 0.82), rgba(6, 13, 25, 0.7));
+				box-shadow:
+					0 28px 80px rgba(0, 0, 0, 0.38),
+					inset 0 1px 0 rgba(255, 255, 255, 0.055);
+				backdrop-filter: blur(16px);
+				-webkit-backdrop-filter: blur(16px);
+			}
+
+			.controls::before {
+				content: '';
+				position: absolute;
+				top: 0;
+				left: 12%;
+				right: 12%;
+				height: 1px;
+				background: linear-gradient(90deg, transparent, rgba(143, 220, 255, 0.55), transparent);
+				pointer-events: none;
+			}
+
+			.control-label {
+				display: flex;
+				align-items: baseline;
+				justify-content: space-between;
+				gap: 16px;
+				color: rgba(221, 238, 255, 0.72);
+				font-size: 10px;
+				font-weight: 650;
+				letter-spacing: 0.17em;
+				text-transform: uppercase;
+			}
+
+			.control-label output {
+				color: #ffffff;
+				font-size: 12px;
+				font-variant-numeric: tabular-nums;
+				letter-spacing: 0.04em;
+			}
+
+			.control-row + .control-row {
+				margin-top: 10px;
+			}
+
+			input[type='range'] {
+				--fill: 70%;
+				display: block;
+				width: 100%;
+				height: 20px;
+				margin: 6px 0 0;
+				padding: 0;
+				border: 0;
+				outline: none;
+				appearance: none;
+				-webkit-appearance: none;
+				background: transparent;
+				cursor: pointer;
+			}
+
+			input[type='range']::-webkit-slider-runnable-track {
+				height: 4px;
+				border-radius: 999px;
+				background: linear-gradient(90deg, var(--accent) var(--fill), rgba(213, 233, 255, 0.14) var(--fill));
+			}
+
+			input[type='range']::-webkit-slider-thumb {
+				width: 18px;
+				height: 18px;
+				margin-top: -7px;
+				border: 2px solid #c7edff;
+				border-radius: 50%;
+				appearance: none;
+				-webkit-appearance: none;
+				background: #f6fcff;
+				box-shadow:
+					0 0 0 5px rgba(143, 220, 255, 0.12),
+					0 5px 16px rgba(0, 0, 0, 0.55);
+			}
+
+			input[type='range']::-moz-range-track {
+				height: 4px;
+				border-radius: 999px;
+				background: rgba(213, 233, 255, 0.14);
+			}
+
+			input[type='range']::-moz-range-progress {
+				height: 4px;
+				border-radius: 999px;
+				background: var(--accent);
+			}
+
+			input[type='range']::-moz-range-thumb {
+				width: 15px;
+				height: 15px;
+				border: 2px solid #c7edff;
+				border-radius: 50%;
+				background: #f6fcff;
+				box-shadow:
+					0 0 0 5px rgba(143, 220, 255, 0.12),
+					0 5px 16px rgba(0, 0, 0, 0.55);
+			}
+
+			input[type='range']:focus-visible::-webkit-slider-thumb {
+				box-shadow:
+					0 0 0 3px #071120,
+					0 0 0 5px var(--accent),
+					0 5px 16px rgba(0, 0, 0, 0.55);
+			}
+
+			.camera-row {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 16px;
+				margin-top: 10px;
+			}
+
+			.camera-row .control-label {
+				flex: 1;
+				justify-content: flex-start;
+				gap: 10px;
+			}
+
+			.camera-buttons {
+				display: flex;
+				flex: none;
+				gap: 8px;
+			}
+
+			.icon-button {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 34px;
+				height: 34px;
+				padding: 0;
+				border: 1px solid var(--line);
+				border-radius: 50%;
+				color: #e6f2ff;
+				background: rgba(255, 255, 255, 0.035);
+				font: inherit;
+				font-size: 18px;
+				font-weight: 400;
+				line-height: 1;
+				cursor: pointer;
+				transition:
+					transform 220ms ease,
+					background-color 220ms ease,
+					border-color 220ms ease,
+					opacity 220ms ease;
+				-webkit-tap-highlight-color: transparent;
+			}
+
+			.icon-button:hover {
+				background: rgba(255, 255, 255, 0.075);
+				border-color: rgba(143, 220, 255, 0.32);
+				transform: translateY(-1px);
+			}
+
+			.icon-button:active {
+				transform: translateY(0) scale(0.95);
+			}
+
+			.icon-button:focus-visible {
+				outline: 2px solid var(--accent);
+				outline-offset: 3px;
+			}
+
+			.icon-button:disabled {
+				opacity: 0.35;
+				cursor: default;
+				transform: none;
+			}
+
+			.buttons {
+				display: grid;
+				grid-template-columns: 1fr;
+				gap: 8px;
+				margin-top: 10px;
+			}
+
+			.btn {
+				min-height: 38px;
+				padding: 8px 14px;
+				border: 1px solid var(--line);
+				border-radius: 999px;
+				color: #e6f2ff;
+				background: rgba(255, 255, 255, 0.035);
+				font: inherit;
+				font-size: 11.5px;
+				font-weight: 550;
+				line-height: 1.2;
+				cursor: pointer;
+				transition:
+					transform 220ms ease,
+					background-color 220ms ease,
+					border-color 220ms ease,
+					color 220ms ease,
+					filter 220ms ease;
+			}
+
+			.btn:hover {
+				background: rgba(255, 255, 255, 0.075);
+				border-color: rgba(143, 220, 255, 0.32);
+				transform: translateY(-1px);
+			}
+
+			.btn:active {
+				transform: translateY(0);
+			}
+
+			.btn:focus-visible {
+				outline: 2px solid var(--accent);
+				outline-offset: 3px;
+			}
+
+			.btn--primary {
+				border-color: transparent;
+				color: #06111f;
+				background: linear-gradient(135deg, #effbff 0%, #9bdcff 100%);
+				font-weight: 680;
+				box-shadow: 0 10px 28px rgba(110, 186, 255, 0.18);
+			}
+
+			.btn--primary:hover {
+				border-color: transparent;
+				background: linear-gradient(135deg, #ffffff 0%, #b6e8ff 100%);
+				filter: drop-shadow(0 0 12px rgba(143, 220, 255, 0.35));
+			}
+
+			.controls .note {
+				margin: 18px 0 0;
+				color: rgba(143, 167, 194, 0.92);
+				font-size: 12px;
+				line-height: 1.65;
+			}
+
+			.controls .note b {
+				color: rgba(216, 236, 255, 0.9);
+				font-weight: 550;
+			}
+
+			.controls .credit {
+				margin: 9px 0 0;
+				color: rgba(143, 167, 194, 0.62);
+				font-size: 10.5px;
+				line-height: 1.35;
+				text-align: center;
+			}
+
+			.controls .credit a {
+				color: inherit;
+				text-underline-offset: 2px;
+			}
+
+			@keyframes pulse {
+				0%,
+				100% {
+					opacity: 0.55;
+					transform: scale(0.9);
+				}
+				50% {
+					opacity: 1;
+					transform: scale(1.1);
+				}
+			}
+
+			@keyframes soundHintPulse {
+				0%,
+				100% {
+					color: rgba(255, 202, 190, 0.92);
+					border-color: rgba(255, 104, 90, 0.6);
+					background: rgba(80, 14, 19, 0.52);
+					box-shadow:
+						0 0 12px rgba(255, 78, 68, 0.28),
+						inset 0 0 8px rgba(255, 80, 70, 0.08);
+					text-shadow: 0 1px 14px rgba(2, 6, 14, 0.75);
+				}
+				50% {
+					color: #ffb6a8;
+					border-color: rgba(255, 64, 50, 1);
+					background: rgba(137, 18, 24, 0.76);
+					box-shadow:
+						0 0 26px rgba(255, 58, 46, 0.68),
+						inset 0 0 16px rgba(255, 104, 88, 0.24);
+					text-shadow: 0 0 18px rgba(255, 82, 68, 0.9);
+				}
+			}
+
+			@keyframes clipBars {
+				0%,
+				100% {
+					transform: scaleY(0.35);
+				}
+				50% {
+					transform: scaleY(1);
+				}
+			}
+
+			@keyframes tickerScroll {
+				from {
+					transform: translate3d(0, 0, 0);
+				}
+				to {
+					transform: translate3d(-50%, 0, 0);
+				}
+			}
+
+			@keyframes spin {
+				to {
+					transform: rotate(360deg);
+				}
+			}
+
+			@keyframes moonFlash {
+				0% {
+					opacity: 0;
+					transform: translate(-50%, -50%) scale(0.65);
+				}
+				20% {
+					opacity: 1;
+					transform: translate(-50%, -50%) scale(1);
+				}
+				100% {
+					opacity: 0;
+					transform: translate(-50%, -50%) scale(1.38);
+				}
+			}
+
+			@keyframes snowSplat {
+				0% {
+					opacity: 0;
+					transform: scale(0.22);
+				}
+				14% {
+					opacity: 1;
+					transform: scale(1);
+				}
+				52% {
+					opacity: 0.94;
+					transform: scale(1.035);
+				}
+				100% {
+					opacity: 0;
+					transform: scale(1.18);
+				}
+			}
+
+			@media (max-width: 860px) {
+				.panel {
+					grid-template-columns: minmax(0, 1fr);
+					align-items: center;
+					gap: 10px;
+					padding: 8px clamp(18px, 4vw, 32px);
+				}
+
+				.eyebrow,
+				.lead {
+					display: none;
+				}
+
+				.panel h1 {
+					margin-bottom: 0;
+				}
+			}
+
+			@media (max-width: 700px) {
+				.tag--muted {
+					display: none;
+				}
+			}
+
+			@media (max-width: 560px) {
+				.stage {
+					min-height: 0;
+				}
+
+				.tag {
+					padding: 7px 10px;
+					font-size: 9px;
+					letter-spacing: 0.12em;
+				}
+
+				.tag--muted {
+					display: none;
+				}
+
+				.panel {
+					gap: 8px;
+					padding: 8px 14px;
+				}
+
+				h1 {
+					margin-bottom: 0;
+				}
+
+				.buttons {
+					grid-template-columns: 1fr;
+				}
+
+				.buttons .btn {
+					min-height: 38px;
+				}
+
+				.stage__hint {
+					font-size: 10px;
+				}
+
+				.stage__player {
+					gap: 9px;
+					padding: 6px 10px;
+				}
+
+				.player__time {
+					min-width: 30px;
+					font-size: 10px;
+				}
+
+				.tag--clip .tag__label {
+					display: none;
+				}
+
+			}
+
+			@media (max-width: 740px) {
+				.tag--angle .tag__angle-label {
+					display: none;
+				}
+			}
+
+			@media (max-height: 680px) {
+				.eyebrow,
+				.lead {
+					display: none;
+				}
+
+				.panel {
+					padding-top: 6px;
+					padding-bottom: 6px;
+				}
+
+				.controls {
+					padding: 10px 14px;
+				}
+
+				.camera-row {
+					margin-top: 8px;
+				}
+
+				.buttons {
+					margin-top: 8px;
+				}
+
+				.btn {
+					min-height: 34px;
+					padding: 7px 12px;
+				}
+
+				.icon-button {
+					width: 32px;
+					height: 32px;
+				}
+
+				input[type='range'] {
+					height: 18px;
+					margin-top: 4px;
+				}
+			}
+
+			@media (max-height: 840px) {
+				.lead {
+					display: none;
+				}
+
+				.easter-info {
+					margin-top: 8px;
+				}
+			}
+
+			@media (max-width: 860px) and (max-height: 720px) {
+				.panel__intro {
+					display: none;
+				}
+
+				.panel {
+					gap: 0;
+				}
+			}
+
+			@media (max-height: 480px) {
+				.ticker {
+					display: none;
+				}
+
+				.panel__intro {
+					display: none;
+				}
+
+				.panel {
+					padding-top: 4px;
+					padding-bottom: 4px;
+				}
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				*,
+				*::before,
+				*::after {
+					scroll-behavior: auto !important;
+				}
+
+				.tag__dot,
+				.loader__flake,
+				.start-button__flake,
+				.start-button__lights,
+				.tag--clip.is-playing .tag__bar,
+				.ticker__track,
+				.stage__hint.is-sound {
+					animation: none !important;
+				}
+
+				.ticker__group[aria-hidden='true'] {
+					display: none;
+				}
+
+				.ticker__clip {
+					overflow-x: auto;
+					-webkit-mask-image: none;
+					mask-image: none;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<main class="page">
+			<section
+				class="stage"
+				id="stage"
+				aria-label="3D-сцена с надписью-ёлочкой 2027, МЕДТЕХ и КОНСИСТ-ОС на приподнятом диско-подиуме, гирляндой из 300 огней с логотипом MEDTECH_ROSATOM, нарядными маленькими ёлочками, сценическими прожекторами между ними, летающими санями с анимированными оленями, снегопадом, каруселью карточек модулей и видеоклипами"
+			>
+				<canvas
+					id="scene"
+					aria-label="Объёмные надписи 2027, МЕДТЕХ и КОНСИСТ-ОС, выстроенные ёлочкой, на приподнятом диско-подиуме. Вокруг надписи — гирлянда из 300 огней, сужающаяся к логотипу MEDTECH_ROSATOM; по краю пола стоят нарядные маленькие ёлочки с игрушками и гирляндами, а в промежутках между ними — сценические прожекторы с лучами; вокруг сцены вращается карусель, где видеокарточки чередуются с карточками модулей."
+				></canvas>
+				<div class="moon-flash" id="moonFlash" aria-hidden="true"></div>
+				<div class="snow-splat" id="snowSplat" aria-hidden="true"></div>
+
+				<div class="stage__top">
+					<span class="tag"><span class="tag__dot"></span>3D · снег и карусель</span>
+					<div class="stage__right">
+						<span class="tag tag--muted">Один оборот · 60 секунд</span>
+						<span class="tag tag--fps" aria-hidden="true">FPS&nbsp;<b id="fpsValue">—</b></span>
+						<!-- Временный отладочный индикатор: угол поворота сцены после FPS. -->
+						<span
+							class="tag tag--fps tag--angle"
+							aria-hidden="true"
+							title="Угол поворота сцены, градусы"
+						>
+							<span class="tag__angle-label">Угол&nbsp;</span><b id="sceneAngleValue">310.0°</b>
+						</span>
+						<button
+							class="tag tag--clip"
+							id="clipToggle"
+							type="button"
+							aria-pressed="false"
+							aria-label="Клип"
+							title="Запустить клип"
+						>
+							<span class="tag__bars" aria-hidden="true"
+								><span class="tag__bar"></span><span class="tag__bar"></span><span class="tag__bar"></span
+							></span>
+							<span class="tag__label">Клип</span>
+						</button>
+					</div>
+				</div>
+
+				<div class="stage__bottom">
+					<span class="stage__hint" id="stageHint">
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.6"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M20 12a8 8 0 1 1-2.34-5.66"></path>
+							<path d="M20 4v5h-5"></path>
+						</svg>
+						<span id="stageHintText" aria-live="polite">Потяните сцену, чтобы осмотреться</span>
+					</span>
+				</div>
+
+				<div class="stage__player" id="clipPlayer" role="group" aria-label="Управление воспроизведением клипа">
+					<span class="player__time" id="clipCurrentTime">0:00</span>
+					<input
+						class="player__seek"
+						id="clipSeek"
+						type="range"
+						min="0"
+						max="199.9"
+						step="0.1"
+						value="0"
+						aria-label="Позиция воспроизведения клипа"
+						aria-valuetext="0:00 из 3:20"
+						title="Потяните, чтобы перемотать клип"
+					/>
+					<span class="player__time" id="clipDuration">3:20</span>
+				</div>
+
+				<div class="start-screen" id="startScreen" role="group" aria-label="Запуск сцены">
+					<button class="start-button" id="startButton" type="button" disabled>
+						<span class="start-button__lights start-button__lights--top" aria-hidden="true"></span>
+						<svg class="start-button__flake" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+							<use href="#startButtonFlake"></use>
+						</svg>
+						<span class="start-button__label">НАЧИНАЕМ</span>
+						<svg
+							class="start-button__flake start-button__flake--reverse"
+							viewBox="0 0 32 32"
+							aria-hidden="true"
+							focusable="false"
+						>
+							<use href="#startButtonFlake"></use>
+						</svg>
+						<span class="start-button__lights start-button__lights--bottom" aria-hidden="true"></span>
+					</button>
+					<svg class="start-screen__defs" aria-hidden="true" focusable="false">
+						<defs>
+							<g id="startButtonFlakeArm">
+								<path d="M16 16V3"></path>
+								<path d="M13.1 4.2 16 6l2.9-1.8"></path>
+							</g>
+							<symbol id="startButtonFlake" viewBox="0 0 32 32">
+								<g
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.7"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<use href="#startButtonFlakeArm"></use>
+									<use href="#startButtonFlakeArm" transform="rotate(60 16 16)"></use>
+									<use href="#startButtonFlakeArm" transform="rotate(120 16 16)"></use>
+									<use href="#startButtonFlakeArm" transform="rotate(180 16 16)"></use>
+									<use href="#startButtonFlakeArm" transform="rotate(240 16 16)"></use>
+									<use href="#startButtonFlakeArm" transform="rotate(300 16 16)"></use>
+								</g>
+							</symbol>
+						</defs>
+					</svg>
+				</div>
+
+				<div class="loader" id="loader">
+					<span class="loader__flake" aria-hidden="true">✳</span>
+					Загрузка сцены
+				</div>
+
+				<div class="fallback" id="fallback" role="alert" aria-live="polite">
+					<strong>Сцене нужен WebGL</strong>
+					<span id="fallbackText"
+						>Похоже, браузер не смог запустить трёхмерную графику. Попробуйте Chrome, Safari или Firefox последних
+						версий с включённым аппаратным ускорением.</span
+					>
+				</div>
+			</section>
+
+			<section class="ticker" aria-label="Поздравление с Новым 2027 годом">
+				<div class="ticker__attention" id="tickerAttention" aria-hidden="true">
+					<span class="ticker-arrow ticker-arrow--top" style="left: 8%">
+						<span class="ticker-arrow__motion">
+							<svg
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M12 3v18" opacity=".85"></path>
+								<path d="M5 15l7 7 7-7"></path>
+								<path d="M8 8.5 12 13l4-4.5" opacity=".55"></path>
+								<path d="M12 1.5 14 4l-2 2.5L10 4z" fill="currentColor" stroke="none"></path>
+							</svg>
+						</span>
+					</span>
+					<span class="ticker-arrow ticker-arrow--top" style="left: 28%">
+						<span class="ticker-arrow__motion">
+							<svg
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M12 3v18" opacity=".85"></path>
+								<path d="M5 15l7 7 7-7"></path>
+								<path d="M8 8.5 12 13l4-4.5" opacity=".55"></path>
+								<path d="M12 1.5 14 4l-2 2.5L10 4z" fill="currentColor" stroke="none"></path>
+							</svg>
+						</span>
+					</span>
+					<span class="ticker-arrow ticker-arrow--top" style="left: 50%">
+						<span class="ticker-arrow__motion">
+							<svg
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M12 3v18" opacity=".85"></path>
+								<path d="M5 15l7 7 7-7"></path>
+								<path d="M8 8.5 12 13l4-4.5" opacity=".55"></path>
+								<path d="M12 1.5 14 4l-2 2.5L10 4z" fill="currentColor" stroke="none"></path>
+							</svg>
+						</span>
+					</span>
+					<span class="ticker-arrow ticker-arrow--top" style="left: 72%">
+						<span class="ticker-arrow__motion">
+							<svg
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M12 3v18" opacity=".85"></path>
+								<path d="M5 15l7 7 7-7"></path>
+								<path d="M8 8.5 12 13l4-4.5" opacity=".55"></path>
+								<path d="M12 1.5 14 4l-2 2.5L10 4z" fill="currentColor" stroke="none"></path>
+							</svg>
+						</span>
+					</span>
+					<span class="ticker-arrow ticker-arrow--top" style="left: 92%">
+						<span class="ticker-arrow__motion">
+							<svg
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M12 3v18" opacity=".85"></path>
+								<path d="M5 15l7 7 7-7"></path>
+								<path d="M8 8.5 12 13l4-4.5" opacity=".55"></path>
+								<path d="M12 1.5 14 4l-2 2.5L10 4z" fill="currentColor" stroke="none"></path>
+							</svg>
+						</span>
+					</span>
+					<span class="ticker-arrow ticker-arrow--bottom" style="left: 8%">
+						<span class="ticker-arrow__motion">
+							<svg
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M12 3v18" opacity=".85"></path>
+								<path d="M5 15l7 7 7-7"></path>
+								<path d="M8 8.5 12 13l4-4.5" opacity=".55"></path>
+								<path d="M12 1.5 14 4l-2 2.5L10 4z" fill="currentColor" stroke="none"></path>
+							</svg>
+						</span>
+					</span>
+					<span class="ticker-arrow ticker-arrow--bottom" style="left: 28%">
+						<span class="ticker-arrow__motion">
+							<svg
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M12 3v18" opacity=".85"></path>
+								<path d="M5 15l7 7 7-7"></path>
+								<path d="M8 8.5 12 13l4-4.5" opacity=".55"></path>
+								<path d="M12 1.5 14 4l-2 2.5L10 4z" fill="currentColor" stroke="none"></path>
+							</svg>
+						</span>
+					</span>
+					<span class="ticker-arrow ticker-arrow--bottom" style="left: 50%">
+						<span class="ticker-arrow__motion">
+							<svg
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M12 3v18" opacity=".85"></path>
+								<path d="M5 15l7 7 7-7"></path>
+								<path d="M8 8.5 12 13l4-4.5" opacity=".55"></path>
+								<path d="M12 1.5 14 4l-2 2.5L10 4z" fill="currentColor" stroke="none"></path>
+							</svg>
+						</span>
+					</span>
+					<span class="ticker-arrow ticker-arrow--bottom" style="left: 72%">
+						<span class="ticker-arrow__motion">
+							<svg
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M12 3v18" opacity=".85"></path>
+								<path d="M5 15l7 7 7-7"></path>
+								<path d="M8 8.5 12 13l4-4.5" opacity=".55"></path>
+								<path d="M12 1.5 14 4l-2 2.5L10 4z" fill="currentColor" stroke="none"></path>
+							</svg>
+						</span>
+					</span>
+					<span class="ticker-arrow ticker-arrow--bottom" style="left: 92%">
+						<span class="ticker-arrow__motion">
+							<svg
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M12 3v18" opacity=".85"></path>
+								<path d="M5 15l7 7 7-7"></path>
+								<path d="M8 8.5 12 13l4-4.5" opacity=".55"></path>
+								<path d="M12 1.5 14 4l-2 2.5L10 4z" fill="currentColor" stroke="none"></path>
+							</svg>
+						</span>
+					</span>
+				</div>
+				<div class="ticker__viewport">
+					<div class="ticker__clip">
+						<div class="ticker__track">
+							<span class="ticker__group">
+								<span class="ticker__item"
+									>Дорогие коллеги, от всей души поздравляю <strong>ВАС</strong> с наступающим 2027 годом.</span
+								>
+								<span class="ticker__star" aria-hidden="true">❄</span>
+								<span class="ticker__item ticker__item--dev"
+									>Дорогие программисты, с наступающим 2027! Пусть код собирается с первого раза, а прод переживает даже пятничный деплой. Пусть баги размножаются только в тестовой среде, а зарплата — в реальной!</span
+								>
+								<span class="ticker__star" aria-hidden="true">❄</span>
+								<span class="ticker__item"
+									>Дорогие аналитики, с наступающим! Пусть требования будут понятны с первого прочтения, данные точны, решения взвешены. Пусть заказчик знает, чего хочет, а вы — успеваете записать это до обеда!</span
+								>
+								<span class="ticker__star" aria-hidden="true">❄</span>
+								<span class="ticker__item"
+									>Дорогие специалисты по безопасности, с наступающим 2027! Пусть периметр будет крепок, доступы под контролем, инцидентов — ноль. А фраза «это не баг, это фича» не станет вашим кошмаром.</span
+								>
+								<span class="ticker__star" aria-hidden="true">❄</span>
+								<span class="ticker__item"
+									>Дорогие коллеги из консалтинга и предпроектки, с наступающим! Пусть проекты стартуют гладко, оценки сбываются, заказчик остается доволен. И пусть «быстро, дорого, качественно» наконец сойдётся в одном ТЗ!</span
+								>
+								<span class="ticker__star" aria-hidden="true">❄</span>
+								<span class="ticker__item"
+									>Дорогие тестировщики, с наступающим! Пусть багов будет меньше, тесты быстрее, релизы стабильнее. Спасибо, что держите качество под контролем. Пусть разработчики говорят «у меня всё работает» — и это будет правдой!</span
+								>
+								<span class="ticker__star" aria-hidden="true">❄</span>
+								<span class="ticker__item"
+									>Дорогие DevOps'ы, с наступающим! Пусть пайплайны будут зелёные, деплои быстрые, прод спокойный. Пусть автоматизация экономит ваше время, а «всё упало» звучит только в шутках на корпоративе!</span
+								>
+								<span class="ticker__star" aria-hidden="true">❄</span>
+							</span>
+							<span class="ticker__group" aria-hidden="true">
+								<span class="ticker__item"
+									>Дорогие коллеги, от всей души поздравляю <strong>ВАС</strong> с наступающим 2027 годом.</span
+								>
+								<span class="ticker__star" aria-hidden="true">❄</span>
+								<span class="ticker__item ticker__item--dev"
+									>Дорогие программисты, с наступающим 2027! Пусть код собирается с первого раза, а прод переживает даже пятничный деплой. Пусть баги размножаются только в тестовой среде, а зарплата — в реальной!</span
+								>
+								<span class="ticker__star" aria-hidden="true">❄</span>
+								<span class="ticker__item"
+									>Дорогие аналитики, с наступающим! Пусть требования будут понятны с первого прочтения, данные точны, решения взвешены. Пусть заказчик знает, чего хочет, а вы — успеваете записать это до обеда!</span
+								>
+								<span class="ticker__star" aria-hidden="true">❄</span>
+								<span class="ticker__item"
+									>Дорогие специалисты по безопасности, с наступающим 2027! Пусть периметр будет крепок, доступы под контролем, инцидентов — ноль. А фраза «это не баг, это фича» не станет вашим кошмаром.</span
+								>
+								<span class="ticker__star" aria-hidden="true">❄</span>
+								<span class="ticker__item"
+									>Дорогие коллеги из консалтинга и предпроектки, с наступающим! Пусть проекты стартуют гладко, оценки сбываются, заказчик остается доволен. И пусть «быстро, дорого, качественно» наконец сойдётся в одном ТЗ!</span
+								>
+								<span class="ticker__star" aria-hidden="true">❄</span>
+								<span class="ticker__item"
+									>Дорогие тестировщики, с наступающим! Пусть багов будет меньше, тесты быстрее, релизы стабильнее. Спасибо, что держите качество под контролем. Пусть разработчики говорят «у меня всё работает» — и это будет правдой!</span
+								>
+								<span class="ticker__star" aria-hidden="true">❄</span>
+								<span class="ticker__item"
+									>Дорогие DevOps'ы, с наступающим! Пусть пайплайны будут зелёные, деплои быстрые, прод спокойный. Пусть автоматизация экономит ваше время, а «всё упало» звучит только в шутках на корпоративе!</span
+								>
+								<span class="ticker__star" aria-hidden="true">❄</span>
+							</span>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="panel" aria-label="Описание и управление сценой">
+				<div class="panel__intro">
+					<p class="eyebrow">Зимняя сцена · WebGL</p>
+					<h1>С Новым Годом <em>КОНСИСТ!</em></h1>
+					<p class="lead">
+						Ледяные строки-ёлочка, клип в карточках, диско-танцпол с приподнятым подиумом, 300 огней гирлянды и логотип MEDTECH_ROSATOM —
+						сцена живёт в такт музыке.
+					</p>
+					<p class="easter-info" id="easterProgress" role="status" aria-live="polite" aria-atomic="true">
+						<span class="easter-info__icon" aria-hidden="true">✦</span>
+						<span id="easterProgressText">Сцена интерактивная · не найдено 5 пасхалок</span>
+					</p>
+				</div>
+
+				<aside class="controls" aria-label="Управление сценой">
+					<div class="control-row">
+						<label class="control-label" for="snowRange">
+							Снегопад
+							<output id="snowValue" for="snowRange">3%</output>
+						</label>
+						<input id="snowRange" type="range" min="0" max="100" step="1" value="3" />
+					</div>
+					<div class="control-row">
+						<label
+							class="control-label"
+							for="lightingRange"
+							title="Лунный свет, заполняющий свет и общая яркость сцены"
+						>
+							Освещённость
+							<output id="lightingValue" for="lightingRange">40%</output>
+						</label>
+						<input
+							id="lightingRange"
+							type="range"
+							min="0"
+							max="200"
+							step="1"
+							value="40"
+							style="--fill: 20%"
+						/>
+					</div>
+					<div class="control-row">
+						<label
+							class="control-label"
+							for="spotlightRange"
+							title="Яркость шести прожекторов и их лучей"
+						>
+							Прожекторы
+							<output id="spotlightValue" for="spotlightRange">160%</output>
+						</label>
+						<input
+							id="spotlightRange"
+							type="range"
+							min="0"
+							max="200"
+							step="1"
+							value="160"
+							style="--fill: 80%"
+						/>
+					</div>
+
+					<div class="camera-row">
+						<span class="control-label">Приближение <output id="zoomValue">100%</output></span>
+						<div class="camera-buttons">
+							<button class="icon-button" id="zoomOut" type="button" aria-label="Отдалить камеру" title="Отдалить">
+								−
+							</button>
+							<button class="icon-button" id="zoomIn" type="button" aria-label="Приблизить камеру" title="Приблизить">
+								+
+							</button>
+						</div>
+					</div>
+
+					<div class="buttons">
+						<button class="btn btn--primary" id="toggleRotation" type="button">Пауза вращения</button>
+					</div>
+					<p class="credit">
+						Луна — <a href="https://svs.gsfc.nasa.gov/gallery/moonphase/" target="_blank" rel="noopener">NASA SVS</a> ·
+						Олени и ёлочки —
+						<a href="https://vinish.dev/free-3d-models/christmas" target="_blank" rel="noopener">vinish.dev</a>,
+						CC BY 4.0<br />
+						Звуки салюта —
+						<a href="https://opengameart.org/content/25-cc0-bang-firework-sfx" target="_blank" rel="noopener">rubberduck</a>
+						и <a href="https://archive.org/details/SSE_Library_SWOOSHES" target="_blank" rel="noopener">USC / Internet Archive</a>,
+						CC0
+					</p>
+				</aside>
+			</section>
+		</main>
+
+		<script src="vendor/three.min.js"></script>
+		<script src="vendor/FontLoader.js"></script>
+		<script src="vendor/TextGeometry.js"></script>
+		<script src="vendor/font-data.js"></script>
+		<script src="vendor/ptsans-bold-font.js"></script>
+		<script src="vendor/card-icons.js"></script>
+		<script src="vendor/logo-data.js"></script>
+		<script src="vendor/GLTFLoader.js"></script>
+		<script src="vendor/sleigh-data.js"></script>
+		<script src="vendor/santa-data.js"></script>
+		<script src="vendor/reindeer-data.js"></script>
+		<script src="vendor/tree-data.js"></script>
+		<script src="vendor/moon-data.js"></script>
+		<script src="vendor/firework-sounds-data.js"></script>
+		<script src="clip.js?v=20261221-1452"></script>
+		<script src="vendor/gift-sounds-data.js"></script>
+		<script src="vendor/snowball-sounds-data.js"></script>
+		<script src="app.js?v=20261221-1452"></script>
+		<script>
+			(function () {
+				'use strict';
+
+				var attention = document.getElementById('tickerAttention');
+				if (!attention) return;
+
+				var arrows = Array.prototype.slice.call(attention.querySelectorAll('.ticker-arrow__motion'));
+				if (!arrows.length) return;
+
+				var phases = [0, 0.2, 0.4, 0.6, 0.8, 0.1, 0.3, 0.5, 0.7, 0.9];
+				var started = false;
+
+				function resetArrows() {
+					for (var i = 0; i < arrows.length; i++) {
+						arrows[i].style.transform = 'translate3d(0, 0, 0)';
+					}
+				}
+
+				function start() {
+					if (started) return;
+					started = true;
+
+					attention.classList.add('is-active');
+
+					var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+					var startTime = performance.now();
+
+					if (!reduceMotion) {
+						var frame = function (now) {
+							var elapsed = now - startTime;
+							if (elapsed >= 30000) {
+								resetArrows();
+								return;
+							}
+
+							// Плавно появляемся и так же плавно останавливаемся к 30-й секунде.
+							var rampIn = Math.min(1, elapsed / 300);
+							var rampOut = Math.min(1, Math.max(0, (30000 - elapsed) / 700));
+							var amplitude = 7.5 * rampIn * rampOut;
+
+							for (var i = 0; i < arrows.length; i++) {
+								var arrow = arrows[i];
+								var isTop = arrow.parentElement.classList.contains('ticker-arrow--top');
+								var direction = isTop ? 1 : -1;
+								var phase = (elapsed / 850 + phases[i]) % 1;
+								var jump = Math.sin(Math.PI * phase);
+								var offset = direction * amplitude * jump;
+								var scale = 1 + jump * rampIn * rampOut * 0.07;
+
+								arrow.style.transform =
+									'translate3d(0, ' + offset.toFixed(2) + 'px, 0) scale(' + scale.toFixed(3) + ')';
+							}
+
+							window.requestAnimationFrame(frame);
+						};
+
+						window.requestAnimationFrame(frame);
+					}
+
+					window.setTimeout(function () {
+						attention.classList.add('is-leaving');
+						window.setTimeout(function () {
+							attention.hidden = true;
+						}, 1750);
+					}, 45000);
+				}
+
+				if (document.readyState === 'complete') {
+					start();
+				} else {
+					window.addEventListener('load', start, { once: true });
+				}
+			})();
+		</script>
+	</body>
+</html>
