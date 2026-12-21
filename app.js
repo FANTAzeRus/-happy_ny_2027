@@ -36,8 +36,8 @@
      пружинисто вытягивается вверх;
    • после запуска сцены издали прилетают реалистичные сани с Дедом Морозом,
      подарками и четвёркой анимированных пятнистых оленей в два ряда
-     (сани и Дед Мороз — CC0-модели Grab3D; олени и ёлочки — vinish.dev,
-     CC BY 4.0; у оленей клипы Idle, Walk и Run);
+     (сани, Дед Мороз и кинокамера — CC0-модели Grab3D; олени и ёлочки —
+     vinish.dev, CC BY 4.0; у оленей клипы Idle, Walk и Run);
      затем они летят над ёлочками по кругу в сторону, противоположную
      видимому вращению сцены,
      и слегка покачиваются влево-вправо;
@@ -84,7 +84,11 @@
       открывается с золотым конфетти и открыткой «С Новым 2027 годом!»; снеговик
      за ёлкой выглядывает со стороны леса, прячется, если смотреть в его
      сторону, и в ответ на клик машет рукой и бросает снежок в экран
-     со свистом полёта и ударом в стекло;
+     со свистом полёта и ударом в стекло; клик по любому сценическому
+     прожектору показывает табличку «Освещение предоставлено
+     АО «Концерн Росэнергоатом»» с фотографией атомной станции и логотипом;
+     клик по кинокамере на треноге останавливает клип, показывает в окне
+     танец и после его окончания возвращает клип с того же места;
    • звук салюта — настоящие CC0-записи разрывов и свиста ракет с лёгким
      низкочастотным акцентом; если запись не декодировалась, звучит
      синтезированный запасной вариант;
@@ -118,12 +122,19 @@
 	const snowSplat = document.getElementById('snowSplat');
 	const easterProgress = document.getElementById('easterProgress');
 	const easterProgressText = document.getElementById('easterProgressText');
+	const lightingPlaque = document.getElementById('lightingPlaque');
+	const lightingPlaqueBg = document.getElementById('lightingPlaqueBg');
+	const lightingPlaqueLogo = document.getElementById('lightingPlaqueLogo');
+	const lightingPlaqueClose = document.getElementById('lightingPlaqueClose');
+	const santaDanceDialog = document.getElementById('santaDanceDialog');
+	const santaDanceVideo = document.getElementById('santaDanceVideo');
+	const santaDanceClose = document.getElementById('santaDanceClose');
 
 	const TAU = Math.PI * 2;
 	const DEG = Math.PI / 180;
 
 	// Пасхалки сцены. Счётчик показывает, сколько из них ещё не найдено.
-	const EASTER_EGG_IDS = ['fireworks', 'shooting-star', 'aurora', 'gift', 'snowman'];
+	const EASTER_EGG_IDS = ['fireworks', 'shooting-star', 'aurora', 'gift', 'snowman', 'lighting', 'camera'];
 	const foundEasterEggs = new Set();
 
 	function renderEasterProgress() {
@@ -153,6 +164,113 @@
 		if (!id || foundEasterEggs.has(id) || EASTER_EGG_IDS.indexOf(id) === -1) return;
 		foundEasterEggs.add(id);
 		renderEasterProgress();
+	}
+
+	function isClickOutsideDialog(event, dialog) {
+		const rect = dialog.getBoundingClientRect();
+		return (
+			event.clientX < rect.left ||
+			event.clientX > rect.right ||
+			event.clientY < rect.top ||
+			event.clientY > rect.bottom
+		);
+	}
+
+	function openLightingPlaque() {
+		if (!lightingPlaque) return;
+		if (typeof lightingPlaque.showModal === 'function') {
+			if (!lightingPlaque.open) lightingPlaque.showModal();
+		} else {
+			lightingPlaque.setAttribute('open', '');
+		}
+	}
+
+	function closeLightingPlaque() {
+		if (!lightingPlaque) return;
+		if (typeof lightingPlaque.close === 'function') {
+			if (lightingPlaque.open) lightingPlaque.close();
+		} else {
+			lightingPlaque.removeAttribute('open');
+		}
+	}
+
+	if (lightingPlaqueClose) {
+		lightingPlaqueClose.addEventListener('click', closeLightingPlaque);
+	}
+	if (lightingPlaque) {
+		lightingPlaque.addEventListener('click', function (event) {
+			if (isClickOutsideDialog(event, lightingPlaque)) closeLightingPlaque();
+		});
+	}
+
+	function openSantaDanceVideo() {
+		if (!santaDanceDialog || !santaDanceVideo) return;
+		if (santaDanceDialog.open) return;
+
+		if (window.SnowClip && typeof window.SnowClip.pauseForOverlay === 'function') {
+			window.SnowClip.pauseForOverlay();
+		}
+
+		try {
+			santaDanceVideo.currentTime = 0;
+		} catch (error) {
+			// До загрузки метаданных позицию можно не выставлять — видео и так
+			// начнёт с начала.
+		}
+
+		if (typeof santaDanceDialog.showModal === 'function') {
+			santaDanceDialog.showModal();
+		} else {
+			santaDanceDialog.setAttribute('open', '');
+		}
+
+		let playing;
+		try {
+			playing = santaDanceVideo.play();
+		} catch (error) {
+			playing = null;
+			console.warn('Видео с Дедом Морозом не запустилось:', error);
+		}
+		if (playing && typeof playing.catch === 'function') {
+			playing.catch(function (error) {
+				console.warn('Видео с Дедом Морозом не запустилось автоматически:', error);
+			});
+		}
+	}
+
+	function closeSantaDanceVideo() {
+		if (!santaDanceDialog) return;
+		if (santaDanceVideo && !santaDanceVideo.paused) {
+			santaDanceVideo.pause();
+		}
+		if (typeof santaDanceDialog.close === 'function') {
+			if (santaDanceDialog.open) santaDanceDialog.close();
+		} else if (santaDanceDialog.hasAttribute('open')) {
+			santaDanceDialog.removeAttribute('open');
+			handleSantaDanceClosed();
+		}
+	}
+
+	function handleSantaDanceClosed() {
+		if (santaDanceVideo && !santaDanceVideo.paused) {
+			santaDanceVideo.pause();
+		}
+		if (window.SnowClip && typeof window.SnowClip.resumeAfterOverlay === 'function') {
+			window.SnowClip.resumeAfterOverlay();
+		}
+	}
+
+	if (santaDanceClose) {
+		santaDanceClose.addEventListener('click', closeSantaDanceVideo);
+	}
+	if (santaDanceDialog) {
+		santaDanceDialog.addEventListener('click', function (event) {
+			if (isClickOutsideDialog(event, santaDanceDialog)) closeSantaDanceVideo();
+		});
+		santaDanceDialog.addEventListener('close', handleSantaDanceClosed);
+	}
+	if (santaDanceVideo) {
+		santaDanceVideo.addEventListener('ended', closeSantaDanceVideo);
 	}
 
 	const CFG = {
@@ -299,16 +417,17 @@
 			// Даём заставке загрузки погаснуть, чтобы вступление не началось
 			// под ней: сцена сначала появляется в тёмном исходном состоянии.
 			loaderDelaySeconds: 0.8,
-			cardDelaySeconds: 0.2,
-			// Шаг вылета подобран так, чтобы при зазоре 60° сохранялась
-			// прежняя скорость цепочки: полный оборот за 3.36 с.
-			cardStaggerSeconds: 0.56,
+			// Вылет карточек ускорен в 3 раза: полный оборот теперь занимает
+			// 1.12 с вместо 3.36 с. Задержку, шаг цепочки и посадку уменьшаем
+			// одинаково, чтобы сохранить рисунок полёта и зазор 60°.
+			cardDelaySeconds: 0.2 / 3,
+			cardStaggerSeconds: 0.56 / 3,
 			// Карточки идут цепочкой с одинаковой угловой скоростью. Зазор
 			// равен шагу модулей на кольце (60°). Поэтому последняя карточка
 			// занимает место ровно в тот момент, когда первая завершает
 			// полный оборот; каждая карточка делает не больше одного оборота.
 			cardOrbitGapDegrees: 60,
-			cardSettleSeconds: 0.12,
+			cardSettleSeconds: 0.12 / 3,
 			videoRevealSeconds: 3.0,
 			// Насколько ярко сцена светится до начала основного проигрывания.
 			lightStartFactor: 0.12,
@@ -1517,9 +1636,10 @@
 			santa: window.REALISTIC_SANTA_MODEL,
 			reindeer: window.REINDEER_ANIMATED_MODEL,
 			tree: window.DECORATED_TREE_MODEL,
+			movieCamera: window.MOVIE_CAMERA_MODEL,
 		};
-		const names = ['sleigh', 'santa', 'reindeer', 'tree'];
-		const optional = { tree: true };
+		const names = ['sleigh', 'santa', 'reindeer', 'tree', 'movieCamera'];
+		const optional = { tree: true, movieCamera: true };
 		const models = {};
 		let remaining = names.length;
 		let failed = false;
@@ -1572,7 +1692,7 @@
 					settle(name, preparedScene);
 				},
 				function (error) {
-					console.warn('Модель новогодней упряжки не загрузилась: ' + name, error);
+					console.warn('Модель сцены не загрузилась: ' + name, error);
 					settle(name, null);
 				}
 			);
@@ -1843,9 +1963,10 @@
 
 		// Стартовая кнопка активируется только после того, как готовы все
 		// медиаресурсы сцены: клип (SnowClip.isReady), звуки салюта, подарка
-		// и снежка, а также текстура логотипа. Звуки декодируются в
-		// OfflineAudioContext заранее; список пополняется по мере
-		// инициализации, а готовность проверяется в animate().
+		// и снежка, текстура логотипа, фото и логотип таблички, а также
+		// видео-пасхалка с Дедом Морозом. Звуки декодируются в
+		// OfflineAudioContext заранее; список пополняется по мере инициализации,
+		// а готовность проверяется в animate().
 		const mediaLoadPromises = [];
 		let mediaAssetsLoaded = false;
 
@@ -1857,6 +1978,72 @@
 				})
 			);
 		}
+
+		// Фото и логотип таблички — тоже медиа: кнопка запуска не должна
+		// появиться, пока они не загружены и не готовы к отрисовке.
+		function trackImageSource(image, source) {
+			if (!image || !source) return;
+			const ready = new Promise(function (resolve) {
+				let settled = false;
+				function finish() {
+					if (settled) return;
+					settled = true;
+					if (typeof image.decode === 'function') {
+						image.decode().then(resolve, resolve);
+					} else {
+						resolve();
+					}
+				}
+				if (image.complete && image.naturalWidth > 0) {
+					finish();
+					return;
+				}
+				image.addEventListener('load', finish, { once: true });
+				image.addEventListener(
+					'error',
+					function () {
+						settled = true;
+						resolve();
+					},
+					{ once: true }
+				);
+			});
+			image.src = source;
+			trackMediaLoad(ready);
+		}
+
+		trackImageSource(lightingPlaqueBg, window.LIGHTING_PLAQUE_BG_DATA);
+		trackImageSource(lightingPlaqueLogo, window.LIGHTING_PLAQUE_LOGO_DATA);
+
+		// Видео лежит в закрытом dialog. Явно просим его загрузиться и ждём
+		// canplaythrough, чтобы окно с танцем открылось сразу по клику.
+		function trackVideoSource(video) {
+			if (!video) return;
+			const ready = new Promise(function (resolve) {
+				let settled = false;
+				function finish() {
+					if (settled) return;
+					settled = true;
+					resolve();
+				}
+				if (video.readyState >= 4) {
+					finish();
+					return;
+				}
+				video.addEventListener('canplaythrough', finish, { once: true });
+				video.addEventListener('error', finish, { once: true });
+				try {
+					// Если браузер уже начал загрузку по preload="auto", не
+					// сбрасываем её. Иначе явно стартуем видео из закрытого dialog.
+					if (video.networkState !== 2) video.load();
+				} catch (error) {
+					finish();
+				}
+			});
+			trackMediaLoad(ready);
+		}
+
+		trackVideoSource(santaDanceVideo);
 
 		let skyTexture = null;
 		let skyAspect = 0;
@@ -2404,6 +2591,8 @@
 		const spotRimGeometry = new THREE.TorusGeometry(0.188, 0.022, 8, 24);
 		const spotLensGeometry = new THREE.CircleGeometry(0.155, 24);
 		const spotKnobGeometry = new THREE.CylinderGeometry(0.05, 0.05, 0.055, 14);
+		const spotHitHeight = CFG.spotlightHeadY + 0.5;
+		const spotHitGeometry = new THREE.BoxGeometry(0.92, spotHitHeight, 0.92);
 
 		const spotBeamVertexShader = [
 			'varying vec3 vViewNormal;',
@@ -2575,6 +2764,15 @@
 			beam.renderOrder = 2;
 			head.add(beam);
 
+			// Невидимый объём вокруг стойки и головы: по нему удобно
+			// попадать в прожектор, даже когда луч уходит в небо.
+			const spotHit = new THREE.Mesh(spotHitGeometry, hiddenTreeHitMaterial);
+			spotHit.name = 'Зона клика прожектора ' + (i + 1);
+			spotHit.position.y = spotHitHeight / 2;
+			spotHit.visible = false;
+			spotHit.userData.easterEgg = 'lighting';
+			fixtureGroup.add(spotHit);
+
 			const target = new THREE.Object3D();
 			target.name = 'Цель прожектора ' + (i + 1);
 			scene.add(target);
@@ -2598,6 +2796,7 @@
 			spotFixtures.push({
 				fixtureGroup: fixtureGroup,
 				head: head,
+				hitTarget: spotHit,
 				beam: beam,
 				beamMaterial: beamMaterial,
 				beamUniforms: beamUniforms,
@@ -4355,6 +4554,9 @@
 		for (let i = 0; i < treeStarTargets.length; i++) {
 			eggTargets.push(treeStarTargets[i]);
 		}
+		for (let i = 0; i < spotFixtures.length; i++) {
+			if (spotFixtures[i].hitTarget) eggTargets.push(spotFixtures[i].hitTarget);
+		}
 
 		const eggTempVector = new THREE.Vector3();
 		const eggTempDirection = new THREE.Vector3();
@@ -4436,11 +4638,23 @@
 				if (kind === 'tree') triggerTreeEgg();
 				else if (kind === 'gift') triggerGiftEgg();
 				else if (kind === 'snowman') triggerSnowmanEgg();
+				else if (kind === 'lighting') triggerLightingEgg();
+				else if (kind === 'camera') triggerCameraEgg();
 				return;
 			}
 			if (isMoonHit(clientX, clientY)) {
 				triggerMoonEgg();
 			}
+		}
+
+		function triggerLightingEgg() {
+			discoverEasterEgg('lighting');
+			openLightingPlaque();
+		}
+
+		function triggerCameraEgg() {
+			discoverEasterEgg('camera');
+			openSantaDanceVideo();
 		}
 
 		// --- Фейерверк и звёздный дождь -----------------------------------
@@ -6585,6 +6799,42 @@
 			}
 
 			updateGiftConfetti(time, dt);
+		}
+
+		// --- Кино-камера на треноге -----------------------------------------
+		// Стоит с противоположной от подарка стороны подиума и смотрит на ёлку.
+		// Модель Movie Camera — Grab3D, CC0.
+		const cameraRig = new THREE.Group();
+		cameraRig.name = 'Кино-камера на треноге';
+		cameraRig.position.set(3.8, CFG.podiumHeight + 0.004, 2.2);
+		cameraRig.rotation.y = Math.atan2(-cameraRig.position.x, -cameraRig.position.z);
+		cameraRig.scale.setScalar(0.75);
+		scene.add(cameraRig);
+
+		if (sleighModels && sleighModels.movieCamera) {
+			const movieCameraModel = sleighModels.movieCamera;
+
+			movieCameraModel.traverse(function (child) {
+				if (!child.isMesh) return;
+				child.castShadow = true;
+				child.receiveShadow = true;
+				if (child.material && child.material.isMeshStandardMaterial) {
+					child.material.envMapIntensity = 1.0;
+				}
+			});
+
+			cameraRig.add(movieCameraModel);
+
+			// Большая невидимая зона клика по всей камере с треногой.
+			const cameraHit = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.75, 1.3), hiddenTreeHitMaterial);
+			cameraHit.name = 'Зона клика кино-камеры';
+			cameraHit.position.set(0, 0.875, 0);
+			cameraHit.visible = false;
+			cameraHit.userData.easterEgg = 'camera';
+			cameraRig.add(cameraHit);
+			eggTargets.push(cameraHit);
+		} else {
+			console.warn('Модель кино-камеры не загрузилась — пасхалка останется без камеры.');
 		}
 
 		// --- Снеговик за ёлкой ----------------------------------------------

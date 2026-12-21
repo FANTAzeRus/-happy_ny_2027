@@ -117,6 +117,10 @@
   // жест, без которого звук может быть заблокирован.
   let autoplayHeld = true;
   let sceneStarted = false;
+  // Пока поверх сцены открыта пасхалка с видео, клип не должен
+  // подниматься из паузы от случайных жестов.
+  let overlayHold = false;
+  let overlayWasPlaying = false;
 
   function useClipSource(url) {
     video.src = url;
@@ -399,6 +403,7 @@
   // сразу — без звука. Первое касание включает звук и плавно поднимает громкость.
   function startMutedPlayback() {
     if (failed) return;
+    if (overlayHold) return;
     if (!sourceReady) {
       pendingPlay = true;
       return;
@@ -443,6 +448,7 @@
   // Включение звука по жесту: снимаем mute и запускаем/продолжаем клип.
   function enableSoundFromGesture(withFade) {
     if (failed || unmutePending) return;
+    if (overlayHold) return;
     if (!sourceReady) {
       pendingPlay = true;
       return;
@@ -501,6 +507,7 @@
 
   function startPlayback(withFade) {
     if (failed) return;
+    if (overlayHold) return;
     if (!sourceReady) {
       pendingPlay = true;
       return;
@@ -564,6 +571,7 @@
 
   function togglePlayback() {
     if (autoplayHeld) return;
+    if (overlayHold) return;
     if (!video.paused && video.muted) {
       enableSoundFromGesture(true);
     } else if (video.paused) {
@@ -625,6 +633,7 @@
 
   function onFirstGesture(event) {
     if (autoplayHeld) return;
+    if (overlayHold) return;
     if (isButtonTarget(event)) return;
     userInteracted = true;
     if (video.paused) {
@@ -639,7 +648,7 @@
 
   if (button) {
     button.addEventListener('click', function () {
-      if (autoplayHeld) return;
+      if (autoplayHeld || overlayHold) return;
       userInteracted = true;
       togglePlayback();
     });
@@ -672,6 +681,7 @@
     // поставить видео на паузу. Тогда немедленно запускаем его без звука,
     // а первый жест пользователя вернёт звук.
     if (
+      !overlayHold &&
       !autoplayHeld &&
       !userInteracted &&
       sourceReady &&
@@ -694,6 +704,7 @@
   // всё равно стартует сразу, а первый жест включает и плавно поднимает звук.
   function tryAutoplay() {
     if (autoplayHeld) return;
+    if (overlayHold) return;
     if (!userInteracted && gestureListenersActive && video.paused && !failed) startPlayback(false);
   }
 
@@ -720,6 +731,32 @@
     startPlayback(false);
   }
 
+  // Останавливаем клип на время показа видео-пасхалки. Запоминаем, играл ли
+  // он до этого, чтобы не запускать его после окна, если пользователь сам
+  // поставил клип на паузу. overlayHold не даёт глобальным жестам внутри
+  // модального окна снова запустить клип под ним.
+  function pauseForOverlay() {
+    if (overlayHold) return;
+    overlayHold = true;
+    overlayWasPlaying = !video.paused;
+    if (!video.paused) {
+      clearFade();
+      video.pause();
+    }
+    syncButton();
+  }
+
+  function resumeAfterOverlay() {
+    if (!overlayHold) return;
+    overlayHold = false;
+    const shouldResume = overlayWasPlaying;
+    overlayWasPlaying = false;
+    if (shouldResume && !failed) {
+      startPlayback(true);
+    }
+    syncButton();
+  }
+
   function isReady() {
     // Сцена показывает кнопку запуска только когда клип готов играть без
     // догрузки: readyState 4 — HAVE_ENOUGH_DATA (вместо прежних метаданных).
@@ -730,6 +767,8 @@
     getPulse: getPulse,
     video: video,
     start: startWithScene,
+    pauseForOverlay: pauseForOverlay,
+    resumeAfterOverlay: resumeAfterOverlay,
     isReady: isReady
   };
 })();
