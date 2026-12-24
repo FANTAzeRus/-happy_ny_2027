@@ -89,6 +89,8 @@
      АО «Концерн Росэнергоатом»» с фотографией атомной станции и логотипом;
      клик по кинокамере на треноге останавливает клип, показывает в окне
      танец и после его окончания возвращает клип с того же места;
+   • каждый раз, когда основной клип доходит до отметки 03:12, подряд
+     запускаются пять залпов салюта с интервалом 2 секунды;
    • звук салюта — настоящие CC0-записи разрывов и свиста ракет с лёгким
      низкочастотным акцентом; если запись не декодировалась, звучит
      синтезированный запасной вариант;
@@ -129,6 +131,13 @@
 	const santaDanceDialog = document.getElementById('santaDanceDialog');
 	const santaDanceVideo = document.getElementById('santaDanceVideo');
 	const santaDanceClose = document.getElementById('santaDanceClose');
+
+	// Ролик «Танец Деда Мороза» сведён громче основного клипа примерно на
+	// 2 LU. Основной клип звучит на TARGET_VOLUME = 0.4 (clip.js), поэтому
+	// 0.4 × 10^(−2.03/20) ≈ 0.317. Ставим 0.32 — по восприятию громкость
+	// такая же, как у основного клипа.
+	const SANTA_DANCE_VOLUME = 0.32;
+	if (santaDanceVideo) santaDanceVideo.volume = SANTA_DANCE_VOLUME;
 
 	const TAU = Math.PI * 2;
 	const DEG = Math.PI / 180;
@@ -5551,6 +5560,14 @@
 		let meteorShowerAccumulator = 0;
 		let nextResidualMeteor = 6;
 
+		// Автоматический салют: каждый раз, когда основной клип проходит
+		// отметку 03:12 (192 секунды), запускаем пять полных залпов подряд.
+		const CLIP_FIREWORK_CUE_SECONDS = 3 * 60 + 12;
+		const CLIP_FIREWORK_SALVO_COUNT = 5;
+		const CLIP_FIREWORK_SALVO_INTERVAL = 2;
+		let clipFireworkLastTime = 0;
+		const clipFireworkShow = { shotsLeft: 0, nextShotAt: 0 };
+
 		// Залп: двадцать четыре ракеты стартуют с кольца по краю танцпола и
 		// разрываются над сценой пионами, хризантемами, ивами, кольцами,
 		// двухцветными разрывами с контрастной сердцевиной и мерцающими
@@ -5583,15 +5600,7 @@
 			{ x: 0.07, y: 0.68, type: 'willow', delay: 1.36 },
 		];
 
-		function triggerTreeEgg() {
-			treeEggClicks++;
-			discoverEasterEgg('fireworks');
-			// Каждый второй клик переключает палитру гирлянды.
-			if (treeEggClicks % 2 === 0) {
-				garlandPaletteIndex = (garlandPaletteIndex + 1) % garlandPalettes.length;
-			}
-
-			const now = simulationTime;
+		function queueTreeFireworkSalvo(now) {
 			const shotCount = treeFireworkNdc.length;
 			for (let i = 0; i < treeFireworkNdc.length; i++) {
 				if (fireworkEvents.length >= 64) break;
@@ -5627,6 +5636,45 @@
 			starRainUntil = now + 3;
 			starRainAccumulator = Math.max(starRainAccumulator, 0);
 			unlockFireworkAudio();
+		}
+
+		function updateClipFireworkShow(time) {
+			while (clipFireworkShow.shotsLeft > 0 && time >= clipFireworkShow.nextShotAt) {
+				queueTreeFireworkSalvo(time);
+				clipFireworkShow.shotsLeft--;
+				clipFireworkShow.nextShotAt += CLIP_FIREWORK_SALVO_INTERVAL;
+			}
+		}
+
+		function updateClipFireworkCue(time) {
+			const clip = window.SnowClip;
+			const video = clip && clip.video;
+			if (video) {
+				const current = video.currentTime;
+				if (Number.isFinite(current)) {
+					if (
+						!video.paused &&
+						clipFireworkLastTime < CLIP_FIREWORK_CUE_SECONDS &&
+						current >= CLIP_FIREWORK_CUE_SECONDS &&
+						clipFireworkShow.shotsLeft === 0
+					) {
+						clipFireworkShow.shotsLeft = CLIP_FIREWORK_SALVO_COUNT;
+						clipFireworkShow.nextShotAt = time;
+					}
+					clipFireworkLastTime = current;
+				}
+			}
+			updateClipFireworkShow(time);
+		}
+
+		function triggerTreeEgg() {
+			treeEggClicks++;
+			discoverEasterEgg('fireworks');
+			// Каждый второй клик переключает палитру гирлянды.
+			if (treeEggClicks % 2 === 0) {
+				garlandPaletteIndex = (garlandPaletteIndex + 1) % garlandPalettes.length;
+			}
+			queueTreeFireworkSalvo(simulationTime);
 		}
 
 		function flashMoon() {
@@ -7213,6 +7261,7 @@
 		}
 
 		function updateEasterEggs(dt, time) {
+			updateClipFireworkCue(time);
 			updateFireworks(time, dt);
 			updateMeteors(time, dt);
 			updateAurora(time, dt);

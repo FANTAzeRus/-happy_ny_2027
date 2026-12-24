@@ -149,17 +149,42 @@
 						rgba(215, 240, 255, 0.2) 76%,
 						rgba(215, 240, 255, 0) 100%
 					),
-					radial-gradient(ellipse 4.5% 7% at 43.5% 42%, rgba(255, 255, 255, 0.9) 0%, rgba(230, 246, 255, 0.3) 60%, transparent 100%),
-					radial-gradient(ellipse 5% 4% at 58% 40%, rgba(255, 255, 255, 0.86) 0%, rgba(230, 246, 255, 0.25) 62%, transparent 100%),
-					radial-gradient(ellipse 4% 6% at 59% 57%, rgba(255, 255, 255, 0.8) 0%, rgba(230, 246, 255, 0.22) 62%, transparent 100%),
-					radial-gradient(ellipse 6% 4% at 40% 59%, rgba(255, 255, 255, 0.78) 0%, rgba(230, 246, 255, 0.2) 62%, transparent 100%),
+					radial-gradient(
+						ellipse 4.5% 7% at 43.5% 42%,
+						rgba(255, 255, 255, 0.9) 0%,
+						rgba(230, 246, 255, 0.3) 60%,
+						transparent 100%
+					),
+					radial-gradient(
+						ellipse 5% 4% at 58% 40%,
+						rgba(255, 255, 255, 0.86) 0%,
+						rgba(230, 246, 255, 0.25) 62%,
+						transparent 100%
+					),
+					radial-gradient(
+						ellipse 4% 6% at 59% 57%,
+						rgba(255, 255, 255, 0.8) 0%,
+						rgba(230, 246, 255, 0.22) 62%,
+						transparent 100%
+					),
+					radial-gradient(
+						ellipse 6% 4% at 40% 59%,
+						rgba(255, 255, 255, 0.78) 0%,
+						rgba(230, 246, 255, 0.2) 62%,
+						transparent 100%
+					),
 					radial-gradient(circle at 31% 45%, rgba(255, 255, 255, 0.92) 0 0.35%, transparent 0.9%),
 					radial-gradient(circle at 69% 49%, rgba(255, 255, 255, 0.88) 0 0.3%, transparent 0.85%),
 					radial-gradient(circle at 45% 30%, rgba(255, 255, 255, 0.84) 0 0.28%, transparent 0.8%),
 					radial-gradient(circle at 55% 68%, rgba(255, 255, 255, 0.82) 0 0.32%, transparent 0.9%),
 					radial-gradient(circle at 37% 66%, rgba(255, 255, 255, 0.7) 0 0.2%, transparent 0.7%),
 					radial-gradient(circle at 64% 31%, rgba(255, 255, 255, 0.7) 0 0.22%, transparent 0.75%),
-					radial-gradient(ellipse 30% 26% at 50% 49%, rgba(210, 238, 255, 0.14) 0%, rgba(200, 232, 255, 0.03) 55%, transparent 78%);
+					radial-gradient(
+						ellipse 30% 26% at 50% 49%,
+						rgba(210, 238, 255, 0.14) 0%,
+						rgba(200, 232, 255, 0.03) 55%,
+						transparent 78%
+					);
 				will-change: opacity, transform;
 			}
 
@@ -1604,7 +1629,6 @@
 				.tag--clip .tag__label {
 					display: none;
 				}
-
 			}
 
 			@media (max-width: 740px) {
@@ -1740,11 +1764,7 @@
 						<span class="tag tag--muted">Один оборот · 60 секунд</span>
 						<span class="tag tag--fps" aria-hidden="true">FPS&nbsp;<b id="fpsValue">—</b></span>
 						<!-- Временный отладочный индикатор: угол поворота сцены после FPS. -->
-						<span
-							class="tag tag--fps tag--angle"
-							aria-hidden="true"
-							title="Угол поворота сцены, градусы"
-						>
+						<span class="tag tag--fps tag--angle" aria-hidden="true" title="Угол поворота сцены, градусы">
 							<span class="tag__angle-label">Угол&nbsp;</span><b id="sceneAngleValue">310.0°</b>
 						</span>
 						<button
@@ -1822,13 +1842,7 @@
 								<path d="M13.1 4.2 16 6l2.9-1.8"></path>
 							</g>
 							<symbol id="startButtonFlake" viewBox="0 0 32 32">
-								<g
-									fill="none"
-									stroke="currentColor"
-									stroke-width="1.7"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-								>
+								<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 									<use href="#startButtonFlakeArm"></use>
 									<use href="#startButtonFlakeArm" transform="rotate(60 16 16)"></use>
 									<use href="#startButtonFlakeArm" transform="rotate(120 16 16)"></use>
@@ -2047,27 +2061,35 @@
 								>
 								<span class="ticker__star" aria-hidden="true">❄</span>
 								<span class="ticker__item ticker__item--dev"
-									>Дорогие программисты, с наступающим 2027! Пусть код собирается с первого раза, а прод переживает даже пятничный деплой. Пусть баги размножаются только в тестовой среде, а зарплата — в реальной!</span
+									>Дорогие программисты, с наступающим 2027! Пусть код собирается с первого раза, а прод переживает даже
+									пятничный деплой. Пусть баги размножаются только в тестовой среде, а зарплата — в реальной!</span
 								>
 								<span class="ticker__star" aria-hidden="true">❄</span>
 								<span class="ticker__item"
-									>Дорогие аналитики, с наступающим! Пусть требования будут понятны с первого прочтения, данные точны, решения взвешены. Пусть заказчик знает, чего хочет, а вы — успеваете записать это до обеда!</span
+									>Дорогие аналитики, с наступающим! Пусть требования будут понятны с первого прочтения, данные точны,
+									решения взвешены. Пусть заказчик знает, чего хочет, а вы — успеваете записать это до обеда!</span
 								>
 								<span class="ticker__star" aria-hidden="true">❄</span>
 								<span class="ticker__item"
-									>Дорогие специалисты по безопасности, с наступающим 2027! Пусть периметр будет крепок, доступы под контролем, инцидентов — ноль. А фраза «это не баг, это фича» не станет вашим кошмаром.</span
+									>Дорогие специалисты по безопасности, с наступающим 2027! Пусть периметр будет крепок, доступы под
+									контролем, инцидентов — ноль. А фраза «это не баг, это фича» не станет вашим кошмаром.</span
 								>
 								<span class="ticker__star" aria-hidden="true">❄</span>
 								<span class="ticker__item"
-									>Дорогие коллеги из консалтинга и предпроектки, с наступающим! Пусть проекты стартуют гладко, оценки сбываются, заказчик остается доволен. И пусть «быстро, дорого, качественно» наконец сойдётся в одном ТЗ!</span
+									>Дорогие коллеги из консалтинга и предпроектки, с наступающим! Пусть проекты стартуют гладко, оценки
+									сбываются, заказчик остается доволен. И пусть «быстро, дорого, качественно» наконец сойдётся в одном
+									ТЗ!</span
 								>
 								<span class="ticker__star" aria-hidden="true">❄</span>
 								<span class="ticker__item"
-									>Дорогие тестировщики, с наступающим! Пусть багов будет меньше, тесты быстрее, релизы стабильнее. Спасибо, что держите качество под контролем. Пусть разработчики говорят «у меня всё работает» — и это будет правдой!</span
+									>Дорогие тестировщики, с наступающим! Пусть багов будет меньше, тесты быстрее, релизы стабильнее.
+									Спасибо, что держите качество под контролем. Пусть разработчики говорят «у меня всё работает» — и это
+									будет правдой!</span
 								>
 								<span class="ticker__star" aria-hidden="true">❄</span>
 								<span class="ticker__item"
-									>Дорогие DevOps'ы, с наступающим! Пусть пайплайны будут зелёные, деплои быстрые, прод спокойный. Пусть автоматизация экономит ваше время, а «всё упало» звучит только в шутках на корпоративе!</span
+									>Дорогие DevOps'ы, с наступающим! Пусть пайплайны будут зелёные, деплои быстрые, прод спокойный. Пусть
+									автоматизация экономит ваше время, а «всё упало» звучит только в шутках на корпоративе!</span
 								>
 								<span class="ticker__star" aria-hidden="true">❄</span>
 							</span>
@@ -2077,27 +2099,35 @@
 								>
 								<span class="ticker__star" aria-hidden="true">❄</span>
 								<span class="ticker__item ticker__item--dev"
-									>Дорогие программисты, с наступающим 2027! Пусть код собирается с первого раза, а прод переживает даже пятничный деплой. Пусть баги размножаются только в тестовой среде, а зарплата — в реальной!</span
+									>Дорогие программисты, с наступающим 2027! Пусть код собирается с первого раза, а прод переживает даже
+									пятничный деплой. Пусть баги размножаются только в тестовой среде, а зарплата — в реальной!</span
 								>
 								<span class="ticker__star" aria-hidden="true">❄</span>
 								<span class="ticker__item"
-									>Дорогие аналитики, с наступающим! Пусть требования будут понятны с первого прочтения, данные точны, решения взвешены. Пусть заказчик знает, чего хочет, а вы — успеваете записать это до обеда!</span
+									>Дорогие аналитики, с наступающим! Пусть требования будут понятны с первого прочтения, данные точны,
+									решения взвешены. Пусть заказчик знает, чего хочет, а вы — успеваете записать это до обеда!</span
 								>
 								<span class="ticker__star" aria-hidden="true">❄</span>
 								<span class="ticker__item"
-									>Дорогие специалисты по безопасности, с наступающим 2027! Пусть периметр будет крепок, доступы под контролем, инцидентов — ноль. А фраза «это не баг, это фича» не станет вашим кошмаром.</span
+									>Дорогие специалисты по безопасности, с наступающим 2027! Пусть периметр будет крепок, доступы под
+									контролем, инцидентов — ноль. А фраза «это не баг, это фича» не станет вашим кошмаром.</span
 								>
 								<span class="ticker__star" aria-hidden="true">❄</span>
 								<span class="ticker__item"
-									>Дорогие коллеги из консалтинга и предпроектки, с наступающим! Пусть проекты стартуют гладко, оценки сбываются, заказчик остается доволен. И пусть «быстро, дорого, качественно» наконец сойдётся в одном ТЗ!</span
+									>Дорогие коллеги из консалтинга и предпроектки, с наступающим! Пусть проекты стартуют гладко, оценки
+									сбываются, заказчик остается доволен. И пусть «быстро, дорого, качественно» наконец сойдётся в одном
+									ТЗ!</span
 								>
 								<span class="ticker__star" aria-hidden="true">❄</span>
 								<span class="ticker__item"
-									>Дорогие тестировщики, с наступающим! Пусть багов будет меньше, тесты быстрее, релизы стабильнее. Спасибо, что держите качество под контролем. Пусть разработчики говорят «у меня всё работает» — и это будет правдой!</span
+									>Дорогие тестировщики, с наступающим! Пусть багов будет меньше, тесты быстрее, релизы стабильнее.
+									Спасибо, что держите качество под контролем. Пусть разработчики говорят «у меня всё работает» — и это
+									будет правдой!</span
 								>
 								<span class="ticker__star" aria-hidden="true">❄</span>
 								<span class="ticker__item"
-									>Дорогие DevOps'ы, с наступающим! Пусть пайплайны будут зелёные, деплои быстрые, прод спокойный. Пусть автоматизация экономит ваше время, а «всё упало» звучит только в шутках на корпоративе!</span
+									>Дорогие DevOps'ы, с наступающим! Пусть пайплайны будут зелёные, деплои быстрые, прод спокойный. Пусть
+									автоматизация экономит ваше время, а «всё упало» звучит только в шутках на корпоративе!</span
 								>
 								<span class="ticker__star" aria-hidden="true">❄</span>
 							</span>
@@ -2111,8 +2141,8 @@
 					<p class="eyebrow">Зимняя сцена · WebGL</p>
 					<h1>С Новым Годом <em>КОНСИСТ!</em></h1>
 					<p class="lead">
-						Ледяные строки-ёлочка, клип в карточках, диско-танцпол с приподнятым подиумом, 300 огней гирлянды и логотип MEDTECH_ROSATOM —
-						сцена живёт в такт музыке.
+						ИИ музыка, ИИ клип, ИИ поздравления. НО реальные, от всей души, пожелания сачастливого Новго 2027 года.<br />
+						Все ИИдем в Новый год!!!
 					</p>
 					<p class="easter-info" id="easterProgress" role="status" aria-live="polite" aria-atomic="true">
 						<span class="easter-info__icon" aria-hidden="true">✦</span>
@@ -2137,34 +2167,14 @@
 							Освещённость
 							<output id="lightingValue" for="lightingRange">40%</output>
 						</label>
-						<input
-							id="lightingRange"
-							type="range"
-							min="0"
-							max="200"
-							step="1"
-							value="40"
-							style="--fill: 20%"
-						/>
+						<input id="lightingRange" type="range" min="0" max="200" step="1" value="40" style="--fill: 20%" />
 					</div>
 					<div class="control-row">
-						<label
-							class="control-label"
-							for="spotlightRange"
-							title="Яркость сценических прожекторов и их лучей"
-						>
+						<label class="control-label" for="spotlightRange" title="Яркость сценических прожекторов и их лучей">
 							Прожекторы
 							<output id="spotlightValue" for="spotlightRange">160%</output>
 						</label>
-						<input
-							id="spotlightRange"
-							type="range"
-							min="0"
-							max="200"
-							step="1"
-							value="160"
-							style="--fill: 80%"
-						/>
+						<input id="spotlightRange" type="range" min="0" max="200" step="1" value="160" style="--fill: 80%" />
 					</div>
 
 					<div class="camera-row">
@@ -2185,31 +2195,24 @@
 					<p class="credit">
 						Луна — <a href="https://svs.gsfc.nasa.gov/gallery/moonphase/" target="_blank" rel="noopener">NASA SVS</a> ·
 						Олени и ёлочки —
-						<a href="https://vinish.dev/free-3d-models/christmas" target="_blank" rel="noopener">vinish.dev</a>,
-						CC BY 4.0<br />
+						<a href="https://vinish.dev/free-3d-models/christmas" target="_blank" rel="noopener">vinish.dev</a>, CC BY
+						4.0<br />
 						Звуки салюта —
-						<a href="https://opengameart.org/content/25-cc0-bang-firework-sfx" target="_blank" rel="noopener">rubberduck</a>
-						и <a href="https://archive.org/details/SSE_Library_SWOOSHES" target="_blank" rel="noopener">USC / Internet Archive</a>,
-						CC0
+						<a href="https://opengameart.org/content/25-cc0-bang-firework-sfx" target="_blank" rel="noopener"
+							>rubberduck</a
+						>
+						и
+						<a href="https://archive.org/details/SSE_Library_SWOOSHES" target="_blank" rel="noopener"
+							>USC / Internet Archive</a
+						>, CC0
 					</p>
 				</aside>
 			</section>
 		</main>
 
-		<dialog
-			class="lighting-plaque"
-			id="lightingPlaque"
-			aria-labelledby="lightingPlaqueText"
-			aria-modal="true"
-		>
+		<dialog class="lighting-plaque" id="lightingPlaque" aria-labelledby="lightingPlaqueText" aria-modal="true">
 			<div class="lighting-plaque__panel">
-				<img
-					class="lighting-plaque__bg"
-					id="lightingPlaqueBg"
-					alt=""
-					aria-hidden="true"
-					draggable="false"
-				/>
+				<img class="lighting-plaque__bg" id="lightingPlaqueBg" alt="" aria-hidden="true" draggable="false" />
 				<span class="lighting-plaque__shade" aria-hidden="true"></span>
 				<button
 					class="scene-dialog__close"
@@ -2237,12 +2240,7 @@
 			</div>
 		</dialog>
 
-		<dialog
-			class="santa-dance"
-			id="santaDanceDialog"
-			aria-label="Танец Деда Мороза"
-			aria-modal="true"
-		>
+		<dialog class="santa-dance" id="santaDanceDialog" aria-label="Танец Деда Мороза" aria-modal="true">
 			<div class="santa-dance__panel">
 				<button
 					class="scene-dialog__close"
@@ -2286,7 +2284,7 @@
 		<script src="clip.js?v=20261221-2009"></script>
 		<script src="vendor/gift-sounds-data.js"></script>
 		<script src="vendor/snowball-sounds-data.js"></script>
-		<script src="app.js?v=20261221-2040"></script>
+		<script src="app.js?v=20261222-1512"></script>
 		<script>
 			(function () {
 				'use strict';
