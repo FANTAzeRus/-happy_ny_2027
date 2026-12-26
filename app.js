@@ -70,9 +70,9 @@
      отбрасывают подвижные тени;
    • луна — фотографический диск LRO/LROC (NASA SVS, общественное достояние)
      с мягким холодным ореолом;
-   • в нижней панели под сценой — счётчик ненайденных пасхалок: каждая
-     найденная уменьшает число, а после последней появляется поздравление
-     с Новым годом;
+   • в нижней панели под сценой — счётчик пасхалок: «найдите 8 пасхалок»,
+     пока не найдено ни одной, затем «найдено X пасхалок из Y»; после
+     последней появляется поздравление с Новым годом;
    • пасхалки: клик по звёздам ёлочек и табличке над главной ёлкой запускает
      залп из двадцати четырёх объёмных салютов: заряды стартуют с кольца
      вокруг танцпола, оставляют поднимающиеся трассеры и разрываются пионами,
@@ -89,6 +89,9 @@
      АО «Концерн Росэнергоатом»» с фотографией атомной станции и логотипом;
      клик по кинокамере на треноге останавливает клип, показывает в окне
      танец и после его окончания возвращает клип с того же места;
+     клик по серому полосатому коту на подиуме тоже ставит основной клип на
+     паузу и открывает зацикленное видео с котом; окно закрывает только
+     пользователь, после чего основной клип продолжает идти с того же места;
    • каждый раз, когда основной клип доходит до отметки 03:12, подряд
      запускаются пять залпов салюта с интервалом 2 секунды;
    • звук салюта — настоящие CC0-записи разрывов и свиста ракет с лёгким
@@ -131,6 +134,9 @@
 	const santaDanceDialog = document.getElementById('santaDanceDialog');
 	const santaDanceVideo = document.getElementById('santaDanceVideo');
 	const santaDanceClose = document.getElementById('santaDanceClose');
+	const catVideoDialog = document.getElementById('catVideoDialog');
+	const catVideo = document.getElementById('catVideo');
+	const catVideoClose = document.getElementById('catVideoClose');
 
 	// Ролик «Танец Деда Мороза» сведён громче основного клипа примерно на
 	// 2 LU. Основной клип звучит на TARGET_VOLUME = 0.4 (clip.js), поэтому
@@ -139,33 +145,48 @@
 	const SANTA_DANCE_VOLUME = 0.32;
 	if (santaDanceVideo) santaDanceVideo.volume = SANTA_DANCE_VOLUME;
 
+	// У клипа с котом исходная громкость −26.7 LUFS, а у основного клипа —
+	// −8.3 LUFS. Основной играет на TARGET_VOLUME = 0.4, то есть примерно
+	// на −16.3 LUFS. Дорожка video/cat-monday.mp4 усилена на 10.4 дБ до
+	// −16.3 LUFS, поэтому клип кота играет в полную громкость: его
+	// эффективный уровень совпадает с основным клипом, а пик остаётся
+	// ниже −3.5 dBFS.
+	const CAT_VIDEO_VOLUME = 1.0;
+	if (catVideo) catVideo.volume = CAT_VIDEO_VOLUME;
+
 	const TAU = Math.PI * 2;
 	const DEG = Math.PI / 180;
 
-	// Пасхалки сцены. Счётчик показывает, сколько из них ещё не найдено.
-	const EASTER_EGG_IDS = ['fireworks', 'shooting-star', 'aurora', 'gift', 'snowman', 'lighting', 'camera'];
+	// Пасхалки сцены. Счётчик показывает, сколько из них уже найдено.
+	const EASTER_EGG_IDS = ['fireworks', 'shooting-star', 'aurora', 'gift', 'snowman', 'lighting', 'camera', 'cat'];
 	const foundEasterEggs = new Set();
+
+	function easterEggNoun(count) {
+		const mod10 = count % 10;
+		const mod100 = count % 100;
+		if (mod10 === 1 && mod100 !== 11) {
+			return 'пасхалка';
+		} else if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) {
+			return 'пасхалки';
+		}
+		return 'пасхалок';
+	}
 
 	function renderEasterProgress() {
 		if (!easterProgressText) return;
-		const remaining = Math.max(0, EASTER_EGG_IDS.length - foundEasterEggs.size);
+		const total = EASTER_EGG_IDS.length;
+		const found = Math.min(total, foundEasterEggs.size);
+		const noun = easterEggNoun(found);
 
-		if (remaining === 0) {
-			easterProgressText.textContent = 'Все пасхалки найдены! Поздравляем с Новым 2027 годом!';
+		if (found === total) {
+			easterProgressText.textContent = 'Все пасхалки найдены! Поздравляю с Новым 2027 годом!';
 			if (easterProgress) easterProgress.classList.add('is-complete');
 			return;
 		}
 
-		const mod10 = remaining % 10;
-		const mod100 = remaining % 100;
-		let phrase = 'не найдено ' + remaining + ' пасхалок';
-		if (mod10 === 1 && mod100 !== 11) {
-			phrase = 'не найдена ' + remaining + ' пасхалка';
-		} else if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) {
-			phrase = 'не найдено ' + remaining + ' пасхалки';
-		}
-
-		easterProgressText.textContent = 'Сцена интерактивная · ' + phrase;
+		easterProgressText.textContent = found === 0
+			? 'Сцена интерактивная · найдите ' + total + ' ' + easterEggNoun(total)
+			: 'Сцена интерактивная · найдено ' + found + ' ' + noun + ' из ' + total;
 		if (easterProgress) easterProgress.classList.remove('is-complete');
 	}
 
@@ -280,6 +301,72 @@
 	}
 	if (santaDanceVideo) {
 		santaDanceVideo.addEventListener('ended', closeSantaDanceVideo);
+	}
+
+	// Клип-пасхалка с серым полосатым котом: зациклен, пока пользователь
+	// сам не закроет окно. Пока оно открыто, основной клип стоит на паузе,
+	// а после закрытия продолжает идти с того же места.
+	function openCatVideo() {
+		if (!catVideoDialog || !catVideo) return;
+		if (catVideoDialog.open) return;
+
+		if (window.SnowClip && typeof window.SnowClip.pauseForOverlay === 'function') {
+			window.SnowClip.pauseForOverlay();
+		}
+
+		try {
+			catVideo.currentTime = 0;
+		} catch (error) {
+			// До готовности метаданных позиция и так нулевая.
+		}
+
+		if (typeof catVideoDialog.showModal === 'function') {
+			catVideoDialog.showModal();
+		} else {
+			catVideoDialog.setAttribute('open', '');
+		}
+
+		catVideo.loop = true;
+		let playing;
+		try {
+			playing = catVideo.play();
+		} catch (error) {
+			playing = null;
+			console.warn('Видео с котом не запустилось:', error);
+		}
+		if (playing && typeof playing.catch === 'function') {
+			playing.catch(function (error) {
+				console.warn('Видео с котом не запустилось автоматически:', error);
+			});
+		}
+	}
+
+	function closeCatVideo() {
+		if (!catVideoDialog) return;
+		if (catVideo && !catVideo.paused) catVideo.pause();
+		if (typeof catVideoDialog.close === 'function') {
+			if (catVideoDialog.open) catVideoDialog.close();
+		} else if (catVideoDialog.hasAttribute('open')) {
+			catVideoDialog.removeAttribute('open');
+			handleCatVideoClosed();
+		}
+	}
+
+	function handleCatVideoClosed() {
+		if (catVideo && !catVideo.paused) catVideo.pause();
+		if (window.SnowClip && typeof window.SnowClip.resumeAfterOverlay === 'function') {
+			window.SnowClip.resumeAfterOverlay();
+		}
+	}
+
+	if (catVideoClose) {
+		catVideoClose.addEventListener('click', closeCatVideo);
+	}
+	if (catVideoDialog) {
+		catVideoDialog.addEventListener('click', function (event) {
+			if (isClickOutsideDialog(event, catVideoDialog)) closeCatVideo();
+		});
+		catVideoDialog.addEventListener('close', handleCatVideoClosed);
 	}
 
 	const CFG = {
@@ -420,11 +507,10 @@
 		// стрелке и не больше одного оборота. Первая карточка проходит
 		// ровно полный круг; последняя (и весь ряд) встаёт на места ровно
 		// в момент завершения этого круга. Карточки сохраняют поворот по
-		// касательной; после этого за три секунды проявляются видеокарточки
-		// и включаются клип, свет и анимация.
+		// касательной; после этого за три секунды проявляются видеокарточки,
+		// включаются клип и анимация. Общий свет сцены уже горит заранее.
 		intro: {
-			// Даём заставке загрузки погаснуть, чтобы вступление не началось
-			// под ней: сцена сначала появляется в тёмном исходном состоянии.
+			// Даём заставке загрузки погаснуть до начала вступления.
 			loaderDelaySeconds: 0.8,
 			// Вылет карточек ускорен в 3 раза: полный оборот теперь занимает
 			// 1.12 с вместо 3.36 с. Задержку, шаг цепочки и посадку уменьшаем
@@ -438,8 +524,6 @@
 			cardOrbitGapDegrees: 60,
 			cardSettleSeconds: 0.12 / 3,
 			videoRevealSeconds: 3.0,
-			// Насколько ярко сцена светится до начала основного проигрывания.
-			lightStartFactor: 0.12,
 			// Радиус, с которого карточки влетают на орбиту по её плоскости.
 			cardOrbitStartRadius: 19,
 		},
@@ -486,6 +570,11 @@
 		// После старта сцены ползунок снегопада плавно доходит до 100%.
 		snowRampTarget: 100,
 		snowRampSeconds: 20,
+		// Ритмическая реакция сцены включается не мгновенно после старта клипа:
+		// первые удары ещё не должны давать вспышки света и гирлянд. Сначала
+		// выдерживаем паузу, затем плавно подмешиваем пульс к обычной анимации.
+		beatIntroHoldSeconds: 2.4,
+		beatIntroFadeSeconds: 1.6,
 		snowPerFlake: 0.04,
 		maxSnowHeight: 0.98,
 		// Снегопад шире карточного кольца на 10%.
@@ -1646,9 +1735,10 @@
 			reindeer: window.REINDEER_ANIMATED_MODEL,
 			tree: window.DECORATED_TREE_MODEL,
 			movieCamera: window.MOVIE_CAMERA_MODEL,
+			cat: window.GREY_TABBY_CAT_MODEL,
 		};
-		const names = ['sleigh', 'santa', 'reindeer', 'tree', 'movieCamera'];
-		const optional = { tree: true, movieCamera: true };
+		const names = ['sleigh', 'santa', 'reindeer', 'tree', 'movieCamera', 'cat'];
+		const optional = { tree: true, movieCamera: true, cat: true };
 		const models = {};
 		let remaining = names.length;
 		let failed = false;
@@ -1962,12 +2052,13 @@
 			finished: false,
 		};
 		// Общие множители вступления для света, прожекторов и светящихся
-		// элементов сцены. Их плавно поднимаем во время проявления клипа.
+		// элементов сцены. Сцена уже полностью освещена до нажатия
+		// «НАЧИНАЕМ», поэтому старт клипа не должен её затемнять и мигать.
 		const introFx = {
-			light: CFG.intro.lightStartFactor,
-			spotlights: 0,
-			glow: 0,
-			disco: 0,
+			light: 1,
+			spotlights: 1,
+			glow: 1,
+			disco: 1,
 		};
 
 		// Стартовая кнопка активируется только после того, как готовы все
@@ -2053,6 +2144,7 @@
 		}
 
 		trackVideoSource(santaDanceVideo);
+		trackVideoSource(catVideo);
 
 		let skyTexture = null;
 		let skyAspect = 0;
@@ -4649,6 +4741,7 @@
 				else if (kind === 'snowman') triggerSnowmanEgg();
 				else if (kind === 'lighting') triggerLightingEgg();
 				else if (kind === 'camera') triggerCameraEgg();
+				else if (kind === 'cat') triggerCatEgg();
 				return;
 			}
 			if (isMoonHit(clientX, clientY)) {
@@ -4664,6 +4757,11 @@
 		function triggerCameraEgg() {
 			discoverEasterEgg('camera');
 			openSantaDanceVideo();
+		}
+
+		function triggerCatEgg() {
+			discoverEasterEgg('cat');
+			openCatVideo();
 		}
 
 		// --- Фейерверк и звёздный дождь -----------------------------------
@@ -6885,6 +6983,64 @@
 			console.warn('Модель кино-камеры не загрузилась — пасхалка останется без камеры.');
 		}
 
+		// --- Серый полосатый кот ----------------------------------------------
+		// Стоит прямо на диско-подиуме, без отдельной подставки — как
+		// подарочная коробка и кино-камера на треноге.
+		if (sleighModels && sleighModels.cat) {
+			const catExhibitAngle = -60 * DEG;
+			const catExhibitRadius = 4.18;
+			const catExhibit = new THREE.Group();
+			catExhibit.name = 'Серый полосатый кот';
+			catExhibit.position.set(
+				Math.sin(catExhibitAngle) * catExhibitRadius,
+				CFG.podiumHeight + 0.004,
+				Math.cos(catExhibitAngle) * catExhibitRadius
+			);
+			catExhibit.rotation.y = catExhibitAngle;
+			scene.add(catExhibit);
+
+			const catModel = sleighModels.cat;
+			catModel.name = 'Серый полосатый кот';
+			catModel.traverse(function (child) {
+				if (!child.isMesh) return;
+				child.castShadow = true;
+				child.receiveShadow = true;
+				if (child.material && child.material.isMeshStandardMaterial) {
+					child.material.envMapIntensity = 0.9;
+				}
+			});
+
+			const catModelBox = new THREE.Box3().setFromObject(catModel);
+			const catModelSize = catModelBox.getSize(new THREE.Vector3());
+			const catScale = 1.14 / Math.max(catModelSize.y, 0.001);
+			catModel.scale.setScalar(catScale);
+
+			const catScaledBox = new THREE.Box3().setFromObject(catModel);
+			const catScaledCenter = catScaledBox.getCenter(new THREE.Vector3());
+			catModel.position.x -= catScaledCenter.x;
+			catModel.position.z -= catScaledCenter.z;
+			catModel.position.y -= catScaledBox.min.y;
+			catExhibit.add(catModel);
+
+			// Невидимая зона клика: чуть шире и глубже самой фигуры, чтобы
+			// в кота было удобно попасть с любого ракурса.
+			const catHitBox = new THREE.Box3().setFromObject(catModel);
+			const catHitSize = catHitBox.getSize(new THREE.Vector3());
+			const catHitCenter = catHitBox.getCenter(new THREE.Vector3());
+			const catHit = new THREE.Mesh(
+				new THREE.BoxGeometry(catHitSize.x + 0.18, catHitSize.y + 0.1, catHitSize.z + 0.22),
+				hiddenTreeHitMaterial
+			);
+			catHit.name = 'Зона клика серого полосатого кота';
+			catHit.position.copy(catHitCenter);
+			catHit.visible = false;
+			catHit.userData.easterEgg = 'cat';
+			catExhibit.add(catHit);
+			eggTargets.push(catHit);
+		} else {
+			console.warn('Модель серого полосатого кота не загрузилась — пасхалка останется без кота.');
+		}
+
 		// --- Снеговик за ёлкой ----------------------------------------------
 		const snowmanTreeIndex = miniTreePositions.length ? Math.min(2, miniTreePositions.length - 1) : -1;
 		const snowmanGroup = new THREE.Group();
@@ -7838,12 +7994,6 @@
 
 			if (intro.revealed) {
 				const revealProgress = clamp(revealElapsed / intro.revealSeconds, 0, 1);
-				introFx.light = lerp(CFG.intro.lightStartFactor, 1, smootherStep(revealProgress));
-				// Прожектора включаются чуть раньше клипового занавеса, чтобы
-				// к концу трёх секунд сцена уже была освещена полностью.
-				introFx.spotlights = smootherStep(clamp(revealElapsed / (intro.revealSeconds * 0.72), 0, 1));
-				introFx.glow = smootherStep(revealProgress);
-				introFx.disco = smootherStep(clamp(revealElapsed / (intro.revealSeconds * 0.85), 0, 1));
 				applyLightingGain();
 				if (revealProgress >= 1) intro.finished = true;
 			}
@@ -7898,10 +8048,22 @@
 				updateEasterEggs(frameDt, simulationTime);
 			}
 
-			// Тот же пульс, что и у надписи, передаём карточкам.
-			const beatPulse =
-				window.SnowClip && typeof window.SnowClip.getPulse === 'function' ? window.SnowClip.getPulse(frameDt) : 0;
 			const clipVideo = window.SnowClip && window.SnowClip.video;
+			// Тот же пульс, что и у надписи, передаём карточкам. На старте ролика
+			// (в том числе после перемотки на 00:00) первые удары приходятся на
+			// проявление сцены и выглядят как резкие вспышки экрана. Плавно
+			// включаем реакцию на ритм только после короткого вступления: сама
+			// анимация сцены при этом не останавливается.
+			const rawBeatPulse =
+				window.SnowClip && typeof window.SnowClip.getPulse === 'function' ? window.SnowClip.getPulse(frameDt) : 0;
+			const clipTime =
+				clipVideo && Number.isFinite(clipVideo.currentTime) ? clipVideo.currentTime : CFG.beatIntroHoldSeconds;
+			const beatLeadIn = smoothStep(
+				0,
+				1,
+				clamp((clipTime - CFG.beatIntroHoldSeconds) / CFG.beatIntroFadeSeconds, 0, 1)
+			);
+			const beatPulse = rawBeatPulse * beatLeadIn;
 			const floorTime = clipVideo && !clipVideo.paused ? clipVideo.currentTime : simulationTime;
       updateDiscoFloor(beatPulse, floorTime);
       updateGarland(beatPulse, floorTime, sceneActive ? frameDt : 0);
