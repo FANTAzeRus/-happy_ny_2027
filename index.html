@@ -6,7 +6,7 @@
 		<meta name="theme-color" content="#050a14" />
 		<meta
 			name="description"
-			content="С Новым Годом КОНСИСТ! Интерактивная 3D-сцена: объёмная надпись-ёлочка «2027 / МЕДТЕХ / КОНСИСТ-ОС» на приподнятом диско-подиуме, 300 огней цветной гирлянды с логотипом MEDTECH_ROSATOM на верхушке, нарядные ёлочки с игрушками и гирляндами по краю пола, сценические прожекторы в промежутках между ними, летающие сани с Дедом Морозом, подарками и четвёркой анимированных пятнистых оленей, карусель с чередующимися видеокарточками и модулями, диско-танцпол со светящейся плиткой и снегопад. Сцена живёт в такт музыке."
+			content="С Новым Годом КОНСИСТ! Интерактивная 3D-сцена: объёмная надпись-ёлочка «2027 / МЕДТЕХ / КОНСИСТ-ОС» на приподнятом диско-подиуме, 300 огней цветной гирлянды с логотипом MEDTECH_ROSATOM на верхушке, нарядные ёлочки с игрушками и гирляндами по краю пола, сценические прожекторы в промежутках между ними, летающие сани с Дедом Морозом, подарками и четвёркой анимированных пятнистых оленей, серый полосатый кот на подиуме, карусель с чередующимися видеокарточками и модулями, диско-танцпол со светящейся плиткой и снегопад. Сцена живёт в такт музыке."
 		/>
 		<title>С Новым Годом КОНСИСТ! — 3D-сцена</title>
 		<link
@@ -226,9 +226,9 @@
 				border: 1px solid rgba(197, 224, 255, 0.13);
 				border-radius: 999px;
 				color: rgba(232, 243, 255, 0.74);
-				background: rgba(7, 15, 29, 0.42);
-				backdrop-filter: blur(10px);
-				-webkit-backdrop-filter: blur(10px);
+				/* Без backdrop-filter: в Chrome на macOS 27 blur-слои иногда
+				   пропадают на один кадр и интерфейс начинает мерцать. */
+				background: rgba(7, 15, 29, 0.62);
 				font-size: 10px;
 				font-weight: 600;
 				letter-spacing: 0.16em;
@@ -372,9 +372,7 @@
 				border: 1px solid rgba(190, 220, 255, 0.09);
 				border-radius: 999px;
 				color: rgba(224, 239, 255, 0.7);
-				background: rgba(5, 12, 24, 0.34);
-				backdrop-filter: blur(9px);
-				-webkit-backdrop-filter: blur(9px);
+				background: rgba(5, 12, 24, 0.56);
 				font-size: 11px;
 				letter-spacing: 0.04em;
 				line-height: 1.4;
@@ -413,10 +411,8 @@
 				padding: 7px 14px;
 				border: 1px solid rgba(190, 220, 255, 0.12);
 				border-radius: 999px;
-				background: rgba(5, 12, 24, 0.5);
+				background: rgba(5, 12, 24, 0.68);
 				box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
-				backdrop-filter: blur(10px);
-				-webkit-backdrop-filter: blur(10px);
 				pointer-events: auto;
 				opacity: 0.12;
 				transition: opacity 180ms ease;
@@ -738,9 +734,7 @@
 
 			.lighting-plaque::backdrop,
 			.santa-dance::backdrop {
-				background: rgba(2, 6, 14, 0.78);
-				-webkit-backdrop-filter: blur(12px) saturate(0.9);
-				backdrop-filter: blur(12px) saturate(0.9);
+				background: rgba(2, 6, 14, 0.86);
 			}
 
 			.lighting-plaque__panel {
@@ -835,11 +829,9 @@
 				padding: 0;
 				border: 1px solid rgba(255, 255, 255, 0.24);
 				border-radius: 50%;
-				background: rgba(4, 11, 22, 0.54);
+				background: rgba(4, 11, 22, 0.76);
 				color: #ffffff;
 				cursor: pointer;
-				-webkit-backdrop-filter: blur(8px);
-				backdrop-filter: blur(8px);
 				transition:
 					background 180ms ease,
 					transform 180ms ease,
@@ -1210,12 +1202,12 @@
 				padding: clamp(12px, 1.2vw, 16px);
 				border: 1px solid var(--line);
 				border-radius: 20px;
-				background: linear-gradient(155deg, rgba(20, 37, 63, 0.82), rgba(6, 13, 25, 0.7));
+				/* Плотный фон вместо backdrop-filter: в Chrome на macOS 27
+				   blur-слои периодически исчезают, из-за чего панель мерцает. */
+				background: linear-gradient(155deg, rgba(20, 37, 63, 0.9), rgba(6, 13, 25, 0.82));
 				box-shadow:
 					0 28px 80px rgba(0, 0, 0, 0.38),
 					inset 0 1px 0 rgba(255, 255, 255, 0.055);
-				backdrop-filter: blur(16px);
-				-webkit-backdrop-filter: blur(16px);
 			}
 
 			.controls::before {
@@ -1749,11 +1741,11 @@
 			<section
 				class="stage"
 				id="stage"
-				aria-label="3D-сцена с надписью-ёлочкой 2027, МЕДТЕХ и КОНСИСТ-ОС на приподнятом диско-подиуме, гирляндой из 300 огней с логотипом MEDTECH_ROSATOM, нарядными маленькими ёлочками, сценическими прожекторами между ними, летающими санями с анимированными оленями, снегопадом, каруселью карточек модулей и видеоклипами"
+				aria-label="3D-сцена с надписью-ёлочкой 2027, МЕДТЕХ и КОНСИСТ-ОС на приподнятом диско-подиуме, гирляндой из 300 огней с логотипом MEDTECH_ROSATOM, нарядными маленькими ёлочками, сценическими прожекторами между ними, летающими санями с анимированными оленями, серым полосатым котом на подиуме, снегопадом, каруселью карточек модулей и видеоклипами"
 			>
 				<canvas
 					id="scene"
-					aria-label="Объёмные надписи 2027, МЕДТЕХ и КОНСИСТ-ОС, выстроенные ёлочкой, на приподнятом диско-подиуме. Вокруг надписи — гирлянда из 300 огней, сужающаяся к логотипу MEDTECH_ROSATOM; по краю пола стоят нарядные маленькие ёлочки с игрушками и гирляндами, а в промежутках между ними — сценические прожекторы с лучами; вокруг сцены вращается карусель, где видеокарточки чередуются с карточками модулей."
+					aria-label="Объёмные надписи 2027, МЕДТЕХ и КОНСИСТ-ОС, выстроенные ёлочкой, на приподнятом диско-подиуме. Вокруг надписи — гирлянда из 300 огней, сужающаяся к логотипу MEDTECH_ROSATOM; по краю пола стоят нарядные маленькие ёлочки с игрушками и гирляндами, а в промежутках между ними — сценические прожекторы с лучами; на подиуме, рядом с подарочной коробкой и кино-камерой на треноге, сидит серый полосатый кот; вокруг сцены вращается карусель, где видеокарточки чередуются с карточками модулей."
 				></canvas>
 				<div class="moon-flash" id="moonFlash" aria-hidden="true"></div>
 				<div class="snow-splat" id="snowSplat" aria-hidden="true"></div>
@@ -2141,12 +2133,13 @@
 					<p class="eyebrow">Зимняя сцена · WebGL</p>
 					<h1>С Новым Годом <em>КОНСИСТ!</em></h1>
 					<p class="lead">
-						ИИ музыка, ИИ клип, ИИ поздравления. НО реальные, от всей души, пожелания сачастливого Новго 2027 года.<br />
+						ИИ музыка, ИИ клип, ИИ поздравления, ИИ пасхалки. НО реальные, от всей души, пожелания сачастливого Новго
+						2027 года.<br />
 						Все ИИдем в Новый год!!!
 					</p>
 					<p class="easter-info" id="easterProgress" role="status" aria-live="polite" aria-atomic="true">
 						<span class="easter-info__icon" aria-hidden="true">✦</span>
-						<span id="easterProgressText">Сцена интерактивная · не найдено 7 пасхалок</span>
+						<span id="easterProgressText">Сцена интерактивная · найдите 8 пасхалок</span>
 					</p>
 				</div>
 
@@ -2204,7 +2197,14 @@
 						и
 						<a href="https://archive.org/details/SSE_Library_SWOOSHES" target="_blank" rel="noopener"
 							>USC / Internet Archive</a
-						>, CC0
+						>, CC0<br />
+						Серый полосатый кот —
+						<a
+							href="https://studio.tripo3d.ai/3d-model/tabby-cat-with-striped-fur-sitting-fffcbfc2-995b-4c5c-88b2-4344219bbe35"
+							target="_blank"
+							rel="noopener"
+							>xyttr042097 / Tripo Studio</a
+						>, публичная модель
 					</p>
 				</aside>
 			</section>
@@ -2265,6 +2265,32 @@
 			</div>
 		</dialog>
 
+		<dialog class="santa-dance" id="catVideoDialog" aria-label="Серый полосатый кот и понедельники" aria-modal="true">
+			<div class="santa-dance__panel">
+				<button
+					class="scene-dialog__close"
+					id="catVideoClose"
+					type="button"
+					aria-label="Закрыть видео с котом"
+					title="Закрыть"
+				>
+					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<path d="M6 6l12 12M18 6L6 18"></path>
+					</svg>
+				</button>
+				<video
+					class="santa-dance__video"
+					id="catVideo"
+					src="video/cat-monday.mp4"
+					controls
+					playsinline
+					loop
+					preload="auto"
+					aria-label="Серый полосатый кот с табличкой «Я ненавижу понедельники»"
+				></video>
+			</div>
+		</dialog>
+
 		<script src="vendor/three.min.js"></script>
 		<script src="vendor/FontLoader.js"></script>
 		<script src="vendor/TextGeometry.js"></script>
@@ -2274,6 +2300,7 @@
 		<script src="vendor/logo-data.js"></script>
 		<script src="vendor/lighting-data.js"></script>
 		<script src="vendor/GLTFLoader.js"></script>
+		<script src="vendor/grey-tabby-cat-data.js"></script>
 		<script src="vendor/sleigh-data.js"></script>
 		<script src="vendor/santa-data.js"></script>
 		<script src="vendor/camera-data.js?v=20261221-2037"></script>
@@ -2284,7 +2311,7 @@
 		<script src="clip.js?v=20261221-2009"></script>
 		<script src="vendor/gift-sounds-data.js"></script>
 		<script src="vendor/snowball-sounds-data.js"></script>
-		<script src="app.js?v=20261222-1512"></script>
+		<script src="app.js?v=20261226-2024"></script>
 		<script>
 			(function () {
 				'use strict';
